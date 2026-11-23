@@ -26,7 +26,35 @@ def build_preprocessor() -> ColumnTransformer:
     )
 
 
+def baseline_models(seed: int = 42) -> dict[str, object]:
+    """Return only baseline models (currently LogisticRegression)."""
+    return {
+        "logistic_regression": LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed),
+    }
+
+
+def production_models(seed: int = 42) -> dict[str, object]:
+    """Return production‑ready models. At the moment only RandomForestClassifier is used.
+    Additional hybrid models can be added later.
+    """
+    return {
+        "random_forest": RandomForestClassifier(
+            n_estimators=80, min_samples_leaf=2, class_weight="balanced_subsample", random_state=seed, n_jobs=-1
+        ),
+    }
+
+
 def candidate_models(seed: int = 42) -> dict[str, object]:
+    """Legacy helper – returns all candidate models.
+    Kept for backward compatibility; new code should use `baseline_models` and `production_models`.
+    """
+    models = {}
+    models.update(baseline_models(seed))
+    models.update(production_models(seed))
+    # Include additional experimental models if needed
+    models["decision_tree"] = DecisionTreeClassifier(max_depth=6, class_weight="balanced", random_state=seed)
+    models["hist_gradient_boosting"] = HistGradientBoostingClassifier(random_state=seed, class_weight="balanced")
+    return models
     return {
         "logistic_regression": LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed),
         "decision_tree": DecisionTreeClassifier(max_depth=6, class_weight="balanced", random_state=seed),

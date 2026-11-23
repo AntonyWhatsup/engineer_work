@@ -1,6 +1,39 @@
 from __future__ import annotations
 
 import os
+from typing import List, Dict
+
+# Mapping raw column names to human‑readable Ukrainian labels
+FEATURE_MAP = {
+    "fico_range_low": "FICO (нижня границя)",
+    "fico_range_high": "FICO (верхня границя)",
+    "dti": "Debt‑to‑Income",
+    "annual_inc": "Річний дохід",
+    "revol_bal": "Баланс Revolving",
+    "revol_util": "Використання Revolving %",
+    "int_rate": "Процентна ставка",
+    "installment": "Щомісячний платіж",
+    # add other columns as needed
+}
+
+def get_explainer(model) -> "object":
+    """Return a SHAP explainer appropriate for *model*.
+    Tree‑based models use :class:`shap.TreeExplainer`; other sklearn estimators fall back to
+    :class:`shap.LinearExplainer` (or the generic :class:`shap.Explainer`).
+    """
+    import shap
+    # Detect tree‑based estimators by common sklearn classes
+    from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
+    from sklearn.tree import DecisionTreeClassifier
+    if isinstance(model, (RandomForestClassifier, DecisionTreeClassifier, HistGradientBoostingClassifier)):
+        return shap.TreeExplainer(model)
+    # Linear models – LogisticRegression, etc.
+    try:
+        return shap.LinearExplainer(model)
+    except Exception:
+        # Fallback – generic explainer works for many models
+        return shap.Explainer(model)
+
 from dataclasses import dataclass
 from threading import Lock
 
@@ -44,8 +77,10 @@ def explain_default_prediction(
             import shap
 
             transformed = preprocessor.transform(frame)
-            feature_names = list(preprocessor.get_feature_names_out())
-            explainer = shap.TreeExplainer(model)
+            feature_names_raw = list(preprocessor.get_feature_names_out())
+            # Map raw feature names to human‑readable labels when available
+            feature_names = [FEATURE_MAP.get(name, name) for name in feature_names_raw]
+            explainer = get_explainer(model)
             shap_values = explainer.shap_values(transformed)
             expected_value = explainer.expected_value
         if isinstance(shap_values, list):
@@ -58,7 +93,18 @@ def explain_default_prediction(
             values = shap_values[0]
             expected = float(np.ravel(expected_value)[0])
         order = np.argsort(np.abs(values))[::-1][:top_n]
-        top_features = [{"feature": feature_names[i], "contribution_to_default": float(values[i])} for i in order]
+        # Retrieve original feature values for the instance (before preprocessing)
+        raw_values = frame.iloc[0].to_dict()
+        top_features = []
+        for i in order:
+            raw_name = feature_names_raw[i]
+            human_name = feature_names[i]
+            top_features.append({
+                "feature": human_name,
+                "raw_feature": raw_name,
+                "value": raw_values.get(raw_name),
+                "contribution_to_default": float(values[i]),
+            })
         return Explanation(expected, top_features, "SHAP explains the ML default-risk prediction only.")
     except Exception as exc:
         return Explanation(None, [], f"SHAP unavailable: {exc}")

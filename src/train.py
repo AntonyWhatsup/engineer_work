@@ -11,7 +11,9 @@ from src.decision.hybrid import choose_threshold
 from src.training.artifact import ModelArtifact, make_metadata, save_artifact
 from src.training.data import prepare_lendingclub_frame, split_train_validation_test
 from src.training.metrics import evaluate_predictions, write_results
-from src.training.pipeline import build_pipeline, candidate_models
+from src.training.report import generate_comparison_report
+from src.training.pipeline import build_pipeline, production_models, baseline_models
+
 
 
 def select_production_model(candidates_val_metrics: dict[str, dict]) -> tuple[str, str]:
@@ -60,7 +62,38 @@ def train_from_csv(data_path: Path, output_dir: Path, seed: int = 42) -> ModelAr
     fitted_calibrated: dict[str, object] = {}
     candidates_val_metrics: dict[str, dict] = {}
 
-    for name, estimator in candidate_models(seed).items():
+    for name, estimator in production_models(seed).items():
+        pipeline = build_pipeline(estimator)
+        pipeline.fit(x_train, y_train)
+        fitted_uncalibrated[name] = pipeline
+
+        p_uncal_val = pipeline.predict_proba(x_val)[:, 1]
+        metrics_uncal = evaluate_predictions(y_val, p_uncal_val, threshold=0.5)
+        comparison_records.append(
+            {
+                "candidate": name,
+                "calibrated": False,
+                "is_benchmark_only": name == "hist_gradient_boosting",
+                **metrics_uncal,
+            }
+        )
+
+        calibrator = CalibratedClassifierCV(FrozenEstimator(pipeline), method="sigmoid", cv=3)
+        calibrator.fit(x_val, y_val)
+        fitted_calibrated[name] = calibrator
+
+        p_cal_val = calibrator.predict_proba(x_val)[:, 1]
+        metrics_cal = evaluate_predictions(y_val, p_cal_val, threshold=0.5)
+        comparison_records.append(
+            {
+                "candidate": name,
+                "calibrated": True,
+                "is_benchmark_only": name == "hist_gradient_boosting",
+                **metrics_cal,
+            }
+        )
+        candidates_val_metrics[name] = metrics_cal
+
         pipeline = build_pipeline(estimator)
         pipeline.fit(x_train, y_train)
         fitted_uncalibrated[name] = pipeline
