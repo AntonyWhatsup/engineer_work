@@ -8,6 +8,7 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 WHITELIST = {
     "FICO",
     "DSTI",
+    "DTI",
     "SHAP",
     "TreeExplainer",
     "LinearExplainer",
@@ -41,8 +42,8 @@ def _has_mixed_languages(text: str) -> bool:
     plain = re.sub(r"\{[^}]+\}", " ", plain)
     # Strip common escape sequences like \n, \t, \r
     plain = re.sub(r"\\[nrt]", " ", plain)
-    # Remove whitelisted words to avoid false positives
-    for word in WHITELIST:
+    # Remove whitelisted words (sorted by descending length) to avoid false positives
+    for word in sorted(WHITELIST, key=len, reverse=True):
         plain = plain.replace(word, " ")
     return bool(CYRILLIC_RE.search(plain) and LATIN_RE.search(plain))
 

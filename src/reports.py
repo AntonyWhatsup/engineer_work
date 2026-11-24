@@ -27,6 +27,7 @@ matplotlib.use("Agg")
 
 # Local imports – these are part of the repository.
 from src.config import load_policy_config
+from src.explainability.shap_explainer import get_feature_label
 from src.training.data import prepare_lendingclub_frame, split_train_validation_test
 from src.training.pipeline import build_pipeline, candidate_models
 
@@ -448,7 +449,9 @@ def permutation_importance_plot(df: pd.DataFrame, artifact_dir: pathlib.Path, ou
     importances.to_csv(out_dir / "permutation_importance.csv")
 
 
-def shap_global_and_beeswarm(df: pd.DataFrame, artifact_dir: pathlib.Path, out_dir: pathlib.Path) -> None:
+def shap_global_and_beeswarm(
+    df: pd.DataFrame, artifact_dir: pathlib.Path, out_dir: pathlib.Path, lang: str = "pl"
+) -> None:
     """j) SHAP global bar and beeswarm plots (original features, ≤2000 test rows)."""
     out_dir = _ensure_dir(out_dir)
     data = prepare_lendingclub_frame(df)
@@ -457,21 +460,27 @@ def shap_global_and_beeswarm(df: pd.DataFrame, artifact_dir: pathlib.Path, out_d
     # Sample up to 2000 rows for speed.
     if len(X_test) > 2000:
         idx = np.random.RandomState(42).choice(len(X_test), 2000, replace=False)
-        X_sample = X_test.iloc[idx]
+        X_sample = X_test.iloc[idx].copy()
     else:
-        X_sample = X_test
+        X_sample = X_test.copy()
     model = _load_model(artifact_dir)
     # Use shap.Explainer (model-agnostic) – it works with sklearn pipelines.
     explainer = shap.Explainer(model, X_sample)
     shap_values = explainer(X_sample)
+
+    # Rename columns in display copy to human-readable names
+    display_names = [get_feature_label(col, lang=lang) for col in X_sample.columns]
+    X_display = X_sample.copy()
+    X_display.columns = display_names
+
     # Global bar – mean absolute SHAP value per feature.
-    shap.summary_plot(shap_values, X_sample, plot_type="bar", max_display=20, show=False)
+    shap.summary_plot(shap_values, X_display, plot_type="bar", max_display=20, show=False)
     plt.gcf().set_size_inches(8, 6)
     _save_figure(plt.gcf(), out_dir / "shap_global_bar.png")
     plt.clf()
 
     # Beeswarm – dot plot.
-    shap.summary_plot(shap_values, X_sample, max_display=20, show=False)
+    shap.summary_plot(shap_values, X_display, max_display=20, show=False)
     plt.gcf().set_size_inches(8, 6)
     _save_figure(plt.gcf(), out_dir / "shap_beeswarm.png")
     # Underlying numbers – we store the raw SHAP values as JSON for reproducibility.

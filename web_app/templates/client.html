@@ -26,7 +26,19 @@
     .lang-btn:hover { color: var(--text); }
     .lang-btn.active { background: linear-gradient(135deg, var(--accent), #38b6e9); color: #06121d; font-weight: 850; box-shadow: 0 2px 8px rgba(69,208,195,.28); }
     /* Layout */
-    .page { max-width: 920px; margin: 0 auto; padding: 32px 24px 60px; }
+    .page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 60px; }
+    .client-workspace { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+    .client-sidebar { position: sticky; top: 20px; }
+    .guide-box { background: linear-gradient(145deg, rgba(23,36,58,.96), rgba(14,25,43,.96)); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 14px 38px rgba(0,0,0,.18); }
+    .guide-box .eyebrow { color: var(--accent); font-weight: 800; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .guide-box h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .guide-box .guide-subtitle { font-size: .78rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
+    .guide-items { display: flex; flex-direction: column; gap: 12px; }
+    .guide-item { border-bottom: 1px solid rgba(39,58,85,.55); padding-bottom: 10px; }
+    .guide-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .guide-item strong { display: block; font-size: .82rem; margin-bottom: 3px; color: #eaf2ff; }
+    .guide-item p { color: var(--muted); font-size: .76rem; line-height: 1.45; margin: 0; }
+    .guide-item .example { color: var(--accent); font-weight: 600; }
     h2, h3, h4, p { margin-top: 0; }
     h2 { font-size: 1.5rem; }
     .muted { color: var(--muted); line-height: 1.55; }
@@ -101,12 +113,12 @@
     .xai-toggle-btn:hover { transform: scale(1.06); box-shadow: 0 10px 30px rgba(69,208,195,.5); }
     .xai-chat-window { position: absolute; bottom: 68px; right: 0; width: 380px; max-width: calc(100vw - 32px); height: 520px; max-height: calc(100vh - 100px); background: #0f1c2e; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; transform: scale(0.92); opacity: 0; pointer-events: none; transform-origin: bottom right; transition: all .24s cubic-bezier(.16,1,.3,1); }
     .xai-chat-window.open { transform: scale(1); opacity: 1; pointer-events: auto; }
-    .xai-chat-header { padding: 14px 18px; background: #132238; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-    .xai-chat-header h4 { margin: 0; font-size: .92rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
-    .xai-chat-header h4 span { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
-    .xai-close-btn { background: transparent; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 2px 6px; }
+    .xai-chat-header { padding: 16px 18px; background: #132238; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-shrink: 0; }
+    .xai-chat-header h4 { margin: 0; font-size: .92rem; color: var(--text); display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xai-chat-header h4 span.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; flex-shrink: 0; }
+    .xai-close-btn { background: transparent; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 2px 6px; flex-shrink: 0; }
     .xai-close-btn:hover { color: var(--text); }
-    .xai-chat-body { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: .84rem; }
+    .xai-chat-body { flex: 1; padding: 20px 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: .84rem; }
     .xai-msg { padding: 12px 14px; border-radius: 12px; line-height: 1.5; max-width: 90%; }
     .xai-msg.bot { background: #16263e; border: 1px solid var(--line); color: var(--text); align-self: flex-start; }
     .xai-msg.user { background: var(--accent); color: #06121d; font-weight: 600; align-self: flex-end; }
@@ -118,6 +130,10 @@
     .xai-factor-ok { background: rgba(85,201,140,.2); color: var(--ok); }
 
     /* Responsive */
+    @media (max-width: 980px) {
+      .client-workspace { grid-template-columns: 1fr; }
+      .client-sidebar { position: static; }
+    }
     @media (max-width: 700px) {
       .top-bar { flex-direction: column; gap: 10px; padding: 14px 18px; }
       .page { padding: 20px 14px 40px; }
@@ -162,103 +178,167 @@
       <div class="validation-alert"><strong data-i18n="valErrors">Перевірте введені дані</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
     {% endif %}
 
-    <!-- Application Form -->
-    <div class="panel">
-      <div class="form-header-row">
-        <div>
-          <h3 data-i18n="formTitle" style="margin-bottom:4px">Ваші дані</h3>
-          <p class="muted" style="font-size:.84rem; margin:0" data-i18n="formDesc">Введіть інформацію для попередньої оцінки кредитоспроможності.</p>
+    <!-- Workspace: Form and Field Guide Sidebar -->
+    <div class="client-workspace">
+      <div class="client-main-col">
+        <!-- Application Form -->
+        <div class="panel">
+          <div class="form-header-row">
+            <div>
+              <h3 data-i18n="formTitle" style="margin-bottom:4px">Ваші дані</h3>
+              <p class="muted" style="font-size:.84rem; margin:0" data-i18n="formDesc">Введіть інформацію для попередньої оцінки кредитоспроможності.</p>
+            </div>
+            <button type="button" id="start-tour-btn" class="btn btn-tour-launch" data-i18n="btnTour">🧭 Пройти гід по заявці</button>
+          </div>
+          <form method="post" novalidate id="client-form">
+            <div class="form-grid">
+              <div class="field" id="field-loan_amnt">
+                <label for="loan_amnt" data-i18n="lblLoanAmnt">Бажана сума кредиту (PLN)</label>
+                <input id="loan_amnt" name="loan_amnt" type="number" min="0" step="0.01" placeholder="12000" value="{{ data.loan_amnt if data else '' }}">
+              </div>
+              <div class="field" id="field-term">
+                <label for="term" data-i18n="lblTerm">На який термін</label>
+                <select id="term" name="term">
+                  <option value="36" data-i18n="optTerm36" {% if data and data.term|string == '36' %}selected{% endif %}>36 місяців (3 роки)</option>
+                  <option value="60" data-i18n="optTerm60" {% if data and data.term|string == '60' %}selected{% endif %}>60 місяців (5 років)</option>
+                </select>
+              </div>
+              <div class="field" id="field-apr">
+                <label for="apr" data-i18n="lblApr">Процентна ставка, %</label>
+                <input id="apr" name="apr" type="number" min="0" max="100" step="0.01" placeholder="9.5" value="{{ data.apr if data else '10' }}">
+                <small class="field-help" data-i18n="helpApr">Річна процентна ставка (APR)</small>
+              </div>
+              <div class="field" id="field-annual_inc">
+                <label for="annual_inc" data-i18n="lblAnnualInc">Ваш річний дохід (PLN)</label>
+                <input id="annual_inc" name="annual_inc" type="number" min="0" step="0.01" placeholder="72000" value="{{ data.annual_inc if data else '' }}">
+                <small class="field-help" data-i18n="helpAnnualInc">Дохід до сплати податків</small>
+              </div>
+              <div class="field" id="field-dti">
+                <label for="dti" data-i18n="lblDti">Частка існуючих виплат, %</label>
+                <input id="dti" name="dti" type="number" min="0" max="100" step="0.01" placeholder="18" value="{{ data.dti if data else '' }}">
+                <small class="field-help" data-i18n="helpDti">Скільки % доходу йде на поточні кредити</small>
+              </div>
+              <div class="field" id="field-fico">
+                <label for="fico_range_low" data-i18n="lblFico">Кредитний рейтинг (300–850)</label>
+                <input id="fico_range_low" name="fico_range_low" type="number" min="300" max="850" step="1" placeholder="710" value="{{ data.fico_range_low if data else '' }}">
+                <small class="field-help" data-i18n="helpFico">Бал FICO або аналогічний скоринг</small>
+              </div>
+              <div class="field" id="field-emp_length">
+                <label for="emp_length" data-i18n="lblEmpLength">Стаж роботи (років)</label>
+                <input id="emp_length" name="emp_length" type="number" min="0" max="50" step="0.1" placeholder="6" value="{{ data.emp_length if data else '5' }}">
+              </div>
+              <div class="field" id="field-dependents">
+                <label for="num_dependents" data-i18n="lblDependents">Утриманці (кількість)</label>
+                <input id="num_dependents" name="num_dependents" type="number" min="0" max="20" step="1" placeholder="1" value="{{ data.num_dependents if data else '0' }}">
+              </div>
+              <div class="field full">
+                <label for="home_ownership" data-i18n="lblHomeOwnership">Ваше житло</label>
+                <select id="home_ownership" name="home_ownership">
+                  <option value="RENT" data-i18n="optRent" {% if data and data.home_ownership == 'RENT' %}selected{% endif %}>Оренда</option>
+                  <option value="OWN" data-i18n="optOwn" {% if data and data.home_ownership == 'OWN' %}selected{% endif %}>Власне</option>
+                  <option value="MORTGAGE" data-i18n="optMortgage" {% if data and data.home_ownership == 'MORTGAGE' %}selected{% endif %}>Іпотека</option>
+                  <option value="OTHER" data-i18n="optOtherHome" {% if data and data.home_ownership == 'OTHER' %}selected{% endif %}>Інше</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="purpose" data-i18n="lblPurpose">Мета кредиту</label>
+                <select id="purpose" name="purpose">
+                  <option value="debt_consolidation" data-i18n="optDebtCons" {% if data and data.purpose == 'debt_consolidation' %}selected{% endif %}>Консолідація боргів</option>
+                  <option value="credit_card" data-i18n="optCreditCard" {% if data and data.purpose == 'credit_card' %}selected{% endif %}>Погашення кредитної картки</option>
+                  <option value="home_improvement" data-i18n="optHomeImpr" {% if data and data.purpose == 'home_improvement' %}selected{% endif %}>Ремонт житла</option>
+                  <option value="major_purchase" data-i18n="optMajorPurch" {% if data and data.purpose == 'major_purchase' %}selected{% endif %}>Велика покупка</option>
+                  <option value="other" data-i18n="optOtherPurp" {% if data and data.purpose == 'other' %}selected{% endif %}>Інше</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="verification_status" data-i18n="lblVerification">Підтвердження доходу</label>
+                <select id="verification_status" name="verification_status">
+                  <option value="Verified" data-i18n="optVerified" {% if data and data.verification_status == 'Verified' %}selected{% endif %}>Підтверджено</option>
+                  <option value="Source Verified" data-i18n="optSourceVerified" {% if data and data.verification_status == 'Source Verified' %}selected{% endif %}>Підтверджено документами</option>
+                  <option value="Not Verified" data-i18n="optNotVerified" {% if data and data.verification_status == 'Not Verified' %}selected{% endif %}>Не підтверджено</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="employment_type" data-i18n="lblEmployment">Форма зайнятості</label>
+                <select id="employment_type" name="employment_type">
+                  <option value="UOP_UNDEFINED" data-i18n="optUopUndef" {% if data and data.employment_type == 'UOP_UNDEFINED' %}selected{% endif %}>Безстроковий договір</option>
+                  <option value="UOP_FIXED" data-i18n="optUopFixed" {% if data and data.employment_type == 'UOP_FIXED' %}selected{% endif %}>Строковий договір</option>
+                  <option value="B2B_GE_12M" data-i18n="optB2bGe12" {% if data and data.employment_type == 'B2B_GE_12M' %}selected{% endif %}>B2B (понад 12 міс.)</option>
+                  <option value="B2B_LT_12M" data-i18n="optB2bLt12" {% if data and data.employment_type == 'B2B_LT_12M' %}selected{% endif %}>B2B (менше 12 міс.)</option>
+                  <option value="OTHER" data-i18n="optOtherEmp" {% if data and data.employment_type == 'OTHER' %}selected{% endif %}>Інше / фриланс</option>
+                </select>
+              </div>
+              <div class="field full check-row">
+                <input id="residency_covers_term" type="checkbox" name="residency_covers_term" value="true" {% if not data or data.residency_covers_term %}checked{% endif %}>
+                <label for="residency_covers_term" data-i18n="lblResidency">Маю право проживання на весь термін кредиту</label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn btn-primary" type="submit" data-i18n="btnSubmit">Перевірити</button>
+              <button class="btn btn-secondary" type="button" id="fill-example" data-i18n="btnExample">Заповнити приклад</button>
+            </div>
+          </form>
         </div>
-        <button type="button" id="start-tour-btn" class="btn btn-tour-launch" data-i18n="btnTour">🧭 Пройти гід по заявці</button>
       </div>
-      <form method="post" novalidate id="client-form">
-        <div class="form-grid">
-          <div class="field" id="field-loan_amnt">
-            <label for="loan_amnt" data-i18n="lblLoanAmnt">Бажана сума кредиту (PLN)</label>
-            <input id="loan_amnt" name="loan_amnt" type="number" min="0" step="0.01" placeholder="12000" value="{{ data.loan_amnt if data else '' }}">
-          </div>
-          <div class="field" id="field-term">
-            <label for="term" data-i18n="lblTerm">На який термін</label>
-            <select id="term" name="term">
-              <option value="36" data-i18n="optTerm36" {% if data and data.term|string == '36' %}selected{% endif %}>36 місяців (3 роки)</option>
-              <option value="60" data-i18n="optTerm60" {% if data and data.term|string == '60' %}selected{% endif %}>60 місяців (5 років)</option>
-            </select>
-          </div>
-          <div class="field" id="field-apr">
-            <label for="apr" data-i18n="lblApr">Процентна ставка, %</label>
-            <input id="apr" name="apr" type="number" min="0" max="100" step="0.01" placeholder="9.5" value="{{ data.apr if data else '10' }}">
-            <small class="field-help" data-i18n="helpApr">Річна процентна ставка (APR)</small>
-          </div>
-          <div class="field" id="field-annual_inc">
-            <label for="annual_inc" data-i18n="lblAnnualInc">Ваш річний дохід (PLN)</label>
-            <input id="annual_inc" name="annual_inc" type="number" min="0" step="0.01" placeholder="72000" value="{{ data.annual_inc if data else '' }}">
-            <small class="field-help" data-i18n="helpAnnualInc">Дохід до сплати податків</small>
-          </div>
-          <div class="field" id="field-dti">
-            <label for="dti" data-i18n="lblDti">Частка існуючих виплат, %</label>
-            <input id="dti" name="dti" type="number" min="0" max="100" step="0.01" placeholder="18" value="{{ data.dti if data else '' }}">
-            <small class="field-help" data-i18n="helpDti">Скільки % доходу йде на поточні кредити</small>
-          </div>
-          <div class="field" id="field-fico">
-            <label for="fico_range_low" data-i18n="lblFico">Кредитний рейтинг (300–850)</label>
-            <input id="fico_range_low" name="fico_range_low" type="number" min="300" max="850" step="1" placeholder="710" value="{{ data.fico_range_low if data else '' }}">
-            <small class="field-help" data-i18n="helpFico">Бал FICO або аналогічний скоринг</small>
-          </div>
-          <div class="field" id="field-emp_length">
-            <label for="emp_length" data-i18n="lblEmpLength">Стаж роботи (років)</label>
-            <input id="emp_length" name="emp_length" type="number" min="0" max="50" step="0.1" placeholder="6" value="{{ data.emp_length if data else '5' }}">
-          </div>
-          <div class="field" id="field-dependents">
-            <label for="num_dependents" data-i18n="lblDependents">Утриманці (кількість)</label>
-            <input id="num_dependents" name="num_dependents" type="number" min="0" max="20" step="1" placeholder="1" value="{{ data.num_dependents if data else '0' }}">
-          </div>
-          <div class="field full">
-            <label for="home_ownership" data-i18n="lblHomeOwnership">Ваше житло</label>
-            <select id="home_ownership" name="home_ownership">
-              <option value="RENT" data-i18n="optRent" {% if data and data.home_ownership == 'RENT' %}selected{% endif %}>Оренда</option>
-              <option value="OWN" data-i18n="optOwn" {% if data and data.home_ownership == 'OWN' %}selected{% endif %}>Власне</option>
-              <option value="MORTGAGE" data-i18n="optMortgage" {% if data and data.home_ownership == 'MORTGAGE' %}selected{% endif %}>Іпотека</option>
-              <option value="OTHER" data-i18n="optOtherHome" {% if data and data.home_ownership == 'OTHER' %}selected{% endif %}>Інше</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="purpose" data-i18n="lblPurpose">Мета кредиту</label>
-            <select id="purpose" name="purpose">
-              <option value="debt_consolidation" data-i18n="optDebtCons" {% if data and data.purpose == 'debt_consolidation' %}selected{% endif %}>Консолідація боргів</option>
-              <option value="credit_card" data-i18n="optCreditCard" {% if data and data.purpose == 'credit_card' %}selected{% endif %}>Погашення кредитної картки</option>
-              <option value="home_improvement" data-i18n="optHomeImpr" {% if data and data.purpose == 'home_improvement' %}selected{% endif %}>Ремонт житла</option>
-              <option value="major_purchase" data-i18n="optMajorPurch" {% if data and data.purpose == 'major_purchase' %}selected{% endif %}>Велика покупка</option>
-              <option value="other" data-i18n="optOtherPurp" {% if data and data.purpose == 'other' %}selected{% endif %}>Інше</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="verification_status" data-i18n="lblVerification">Підтвердження доходу</label>
-            <select id="verification_status" name="verification_status">
-              <option value="Verified" data-i18n="optVerified" {% if data and data.verification_status == 'Verified' %}selected{% endif %}>Підтверджено</option>
-              <option value="Source Verified" data-i18n="optSourceVerified" {% if data and data.verification_status == 'Source Verified' %}selected{% endif %}>Підтверджено документами</option>
-              <option value="Not Verified" data-i18n="optNotVerified" {% if data and data.verification_status == 'Not Verified' %}selected{% endif %}>Не підтверджено</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="employment_type" data-i18n="lblEmployment">Форма зайнятості</label>
-            <select id="employment_type" name="employment_type">
-              <option value="UOP_UNDEFINED" data-i18n="optUopUndef" {% if data and data.employment_type == 'UOP_UNDEFINED' %}selected{% endif %}>Безстроковий договір</option>
-              <option value="UOP_FIXED" data-i18n="optUopFixed" {% if data and data.employment_type == 'UOP_FIXED' %}selected{% endif %}>Строковий договір</option>
-              <option value="B2B_GE_12M" data-i18n="optB2bGe12" {% if data and data.employment_type == 'B2B_GE_12M' %}selected{% endif %}>B2B (понад 12 міс.)</option>
-              <option value="B2B_LT_12M" data-i18n="optB2bLt12" {% if data and data.employment_type == 'B2B_LT_12M' %}selected{% endif %}>B2B (менше 12 міс.)</option>
-              <option value="OTHER" data-i18n="optOtherEmp" {% if data and data.employment_type == 'OTHER' %}selected{% endif %}>Інше / фриланс</option>
-            </select>
-          </div>
-          <div class="field full check-row">
-            <input id="residency_covers_term" type="checkbox" name="residency_covers_term" value="true" {% if not data or data.residency_covers_term %}checked{% endif %}>
-            <label for="residency_covers_term" data-i18n="lblResidency">Маю право проживання на весь термін кредиту</label>
+
+      <!-- Field Guide Sidebar -->
+      <aside class="client-sidebar" aria-label="Довідник полів">
+        <div class="guide-box">
+          <span class="eyebrow" data-i18n="guideEyebrow">Довідник</span>
+          <h3 data-i18n="guideTitle">Що означають поля?</h3>
+          <p class="guide-subtitle" data-i18n="guideSubtitle">Значення в дужках утворюють готовий тестовий приклад.</p>
+          <div class="guide-items">
+            <div class="guide-item">
+              <strong data-i18n="gLoanAmntTitle">Сума кредиту</strong>
+              <p><span data-i18n="gLoanAmntDesc">Запитана основна сума кредиту.</span> <span class="example" data-i18n="exLoanAmnt">(12000)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gTermTitle">Строк кредиту</strong>
+              <p><span data-i18n="gTermDesc">Кількість місяців повернення (36 або 60).</span> <span class="example" data-i18n="exTerm">(36)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gAprTitle">Ставка APR</strong>
+              <p><span data-i18n="gAprDesc">Річна процентна ставка для розрахунку платежу.</span> <span class="example" data-i18n="exApr">(9.5%)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gAnnualIncTitle">Річний дохід</strong>
+              <p><span data-i18n="gAnnualIncDesc">Валовий річний дохід заявника до сплати податків.</span> <span class="example" data-i18n="exAnnualInc">(72000)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gDtiTitle">DTI (Debt-to-Income)</strong>
+              <p><span data-i18n="gDtiDesc">Частка поточних боргових виплат у щомісячному доході.</span> <span class="example" data-i18n="exDti">(18%)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gFicoTitle">Рейтинг FICO</strong>
+              <p><span data-i18n="gFicoDesc">Оцінка кредитоспроможності позичальника за шкалою FICO (300–850).</span> <span class="example" data-i18n="exFico">(710)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gEmpLengthTitle">Стаж роботи</strong>
+              <p><span data-i18n="gEmpLengthDesc">Тривалість трудового стажу на поточному місці в роках.</span> <span class="example" data-i18n="exEmpLength">(6)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gDependentsTitle">Кількість утриманців</strong>
+              <p><span data-i18n="gDependentsDesc">Кількість фінансово залежних осіб (впливає на прожитковий мінімум).</span> <span class="example" data-i18n="exDependents">(1)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gHousingTitle">Житловий статус</strong>
+              <p><span data-i18n="gHousingDesc">Оренда, власне житло або іпотека.</span> <span class="example" data-i18n="exHousing">(Оренда)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gPurposeTitle">Мета кредиту</strong>
+              <p><span data-i18n="gPurposeDesc">Цільове призначення кредиту (консолідація, картка, ремонт тощо).</span> <span class="example" data-i18n="exPurpose">(Консолідація)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gVerificationTitle">Підтвердження доходу</strong>
+              <p><span data-i18n="gVerificationDesc">Статус документальної верифікації доходів.</span> <span class="example" data-i18n="exVerification">(Підтверджено)</span></p>
+            </div>
+            <div class="guide-item">
+              <strong data-i18n="gEmploymentTitle">Тип зайнятості</strong>
+              <p><span data-i18n="gEmploymentDesc">Форма зайнятості для бізнес-правил (безстроковий договір, B2B тощо).</span> <span class="example" data-i18n="exEmployment">(Строковий)</span></p>
+            </div>
           </div>
         </div>
-        <div class="button-row">
-          <button class="btn btn-primary" type="submit" data-i18n="btnSubmit">Перевірити</button>
-          <button class="btn btn-secondary" type="button" id="fill-example" data-i18n="btnExample">Заповнити приклад</button>
-        </div>
-      </form>
+      </aside>
     </div>
 
     {% if success %}
@@ -386,7 +466,7 @@
   <div class="xai-widget" id="xai-widget">
     <div class="xai-chat-window" id="xai-chat-window">
       <div class="xai-chat-header">
-        <h4><span></span> <span data-i18n="xaiHeaderTitle">XAI-асистент позичальника</span></h4>
+        <h4><span class="status-dot"></span> <span data-i18n="xaiHeaderTitle">XAI-асистент позичальника</span></h4>
         <button type="button" class="xai-close-btn" id="xai-close-btn" aria-label="Згорнути">✕</button>
       </div>
       <div class="xai-chat-body" id="xai-chat-body">
@@ -410,7 +490,13 @@
           {% for item in explanation_chart[:4] %}
             {
               "feature": "{{ item.feature }}",
+              "feature_uk": "{{ item.feature_uk or item.feature }}",
+              "feature_pl": "{{ item.feature_pl or item.feature }}",
+              "feature_en": "{{ item.feature_en or item.feature }}",
               "direction": "{{ item.direction }}",
+              "direction_uk": "{{ item.direction_uk or item.direction }}",
+              "direction_pl": "{{ item.direction_pl or item.direction }}",
+              "direction_en": "{{ item.direction_en or item.direction }}",
               "contribution": {{ item.contribution_to_default | round(4) }}
             }{% if not loop.last %},{% endif %}
           {% endfor %}
@@ -469,6 +555,19 @@
       msgElevated: "Ваша заявка потребує додаткової перевірки спеціалістом. Це не є відмовою — можливо, знадобляться додаткові документи або уточнення.",
       msgHigh: "На жаль, за поточними параметрами ризик оцінюється як високий. Рекомендуємо звернутися до консультанта для обговорення альтернативних варіантів.",
       disclaimerTitle: "Зверніть увагу:", disclaimerText: "Це попередня оцінка навчальної системи. Остаточне рішення приймає банк після повної перевірки.",
+      guideEyebrow: "Довідник", guideTitle: "Що означають поля?", guideSubtitle: "Значення в дужках утворюють готовий тестовий приклад.",
+      gLoanAmntTitle: "Сума кредиту", gLoanAmntDesc: "Запитана основна сума кредиту.", exLoanAmnt: "(12000)",
+      gTermTitle: "Строк кредиту", gTermDesc: "Кількість місяців повернення (36 або 60).", exTerm: "(36)",
+      gAprTitle: "Ставка APR", gAprDesc: "Річна процентна ставка для розрахунку платежу.", exApr: "(9.5%)",
+      gAnnualIncTitle: "Річний дохід", gAnnualIncDesc: "Валовий річний дохід заявника до сплати податків.", exAnnualInc: "(72000)",
+      gDtiTitle: "DTI (Debt-to-Income)", gDtiDesc: "Частка поточних боргових виплат у щомісячному доході.", exDti: "(18%)",
+      gFicoTitle: "Рейтинг FICO", gFicoDesc: "Оцінка кредитоспроможності позичальника за шкалою FICO (300–850).", exFico: "(710)",
+      gEmpLengthTitle: "Стаж роботи", gEmpLengthDesc: "Тривалість трудового стажу на поточному місці в роках.", exEmpLength: "(6)",
+      gDependentsTitle: "Кількість утриманців", gDependentsDesc: "Кількість фінансово залежних осіб (впливає на прожитковий мінімум).", exDependents: "(1)",
+      gHousingTitle: "Житловий статус", gHousingDesc: "Оренда, власне житло або іпотека.", exHousing: "(Оренда)",
+      gPurposeTitle: "Мета кредиту", gPurposeDesc: "Цільове призначення кредиту (консолідація, картка, ремонт тощо).", exPurpose: "(Консолідація)",
+      gVerificationTitle: "Підтвердження доходу", gVerificationDesc: "Статус документальної верифікації доходів.", exVerification: "(Підтверджено)",
+      gEmploymentTitle: "Тип зайнятості", gEmploymentDesc: "Форма зайнятості для бізнес-правил (безстроковий договір, B2B тощо).", exEmployment: "(Строковий)",
       kbTitle: "База знань клієнта", kbSubtitle: "Ключова інформація про вимоги, етапи розгляду та банківські регуляції.",
       kbTabDocs: "1. Необхідні документи",
       kbContentDocs: "Для розгляду заявки зазвичай потрібні: паспорт громадянина або карта побиту (покриває строк кредиту), довідка про доходи від роботодавця (за останні 3–6 місяців) або виписки з банківського рахунку із зарплатними надходженнями, а також діючі кредитні договори для врахування зобов'язань.",
@@ -538,6 +637,19 @@
       msgElevated: "Twój wniosek wymaga dodatkowej weryfikacji przez specjalistę. To nie jest odmowa — mogą być potrzebne dodatkowe dokumenty lub wyjaśnienia.",
       msgHigh: "Niestety, przy obecnych parametrach ryzyko jest oceniane jako wysokie. Zalecamy kontakt z doradcą w celu omówienia alternatywnych opcji.",
       disclaimerTitle: "Uwaga:", disclaimerText: "To wstępna ocena systemu edukacyjnego. Ostateczną decyzję podejmuje bank po pełnej weryfikacji.",
+      guideEyebrow: "Przewodnik", guideTitle: "Co oznaczają pola?", guideSubtitle: "Wartości w nawiasach tworzą gotowy przykład testowy.",
+      gLoanAmntTitle: "Kwota kredytu", gLoanAmntDesc: "Wnioskowana kwota główna kredytu.", exLoanAmnt: "(12000)",
+      gTermTitle: "Okres spłaty", gTermDesc: "Liczba miesięcy spłaty pożyczki (36 lub 60).", exTerm: "(36)",
+      gAprTitle: "Stopa APR", gAprDesc: "Roczna stopa oprocentowania do obliczenia raty.", exApr: "(9.5%)",
+      gAnnualIncTitle: "Dochód roczny", gAnnualIncDesc: "Roczny dochód brutto wnioskodawcy przed opodatkowaniem.", exAnnualInc: "(72000)",
+      gDtiTitle: "DTI (Debt-to-Income)", gDtiDesc: "Wskaźnik obciążenia dochodu ratami istniejących zobowiązań.", exDti: "(18%)",
+      gFicoTitle: "Ocena FICO", gFicoDesc: "Podstawowa ocena scoringowa wiarygodności kredytowej w skali FICO (300–850).", exFico: "(710)",
+      gEmpLengthTitle: "Staż pracy", gEmpLengthDesc: "Staż pracy u obecnego pracodawcy w latach.", exEmpLength: "(6)",
+      gDependentsTitle: "Osoby na utrzymaniu", gDependentsDesc: "Liczba osób na utrzymaniu wnioskodawcy (wpływa na minimum socjalne).", exDependents: "(1)",
+      gHousingTitle: "Status mieszkaniowy", gHousingDesc: "Wynajem, własność lub kredyt hipoteczny.", exHousing: "(Wynajem)",
+      gPurposeTitle: "Cel kredytu", gPurposeDesc: "Główny cel finansowania (konsolidacja, karta kredytowa, remont itp.).", exPurpose: "(Konsolidacja)",
+      gVerificationTitle: "Weryfikacja dochodu", gVerificationDesc: "Stopień zweryfikowania deklarowanych dochodów przez instytucję.", exVerification: "(Zweryfikowany)",
+      gEmploymentTitle: "Forma zatrudnienia", gEmploymentDesc: "Forma prawna zatrudnienia wykorzystywana w regułach polityki.", exEmployment: "(Umowa terminowa)",
       kbTitle: "Baza wiedzy klienta", kbSubtitle: "Kluczowe informacje o wymaganiach, etapach weryfikacji i regulacjach bankowych.",
       kbTabDocs: "1. Wymagane dokumenty",
       kbContentDocs: "Do rozpatrzenia wniosku wymagane są zazwyczaj: dowód osobisty lub karta pobytu obejmująca okres kredytowania, zaświadczenie o dochodach od pracodawcy (za ostatnie 3–6 miesięcy) lub wyciągi bankowe potwierdzające wpływy wynagrodzenia, a także umowy aktualnych zobowiązań.",
@@ -607,6 +719,19 @@
       msgElevated: "Your application requires additional review by a specialist. This is not a rejection — additional documents or clarification may be needed.",
       msgHigh: "Unfortunately, with the current parameters the risk is assessed as high. We recommend contacting a consultant to discuss alternative options.",
       disclaimerTitle: "Please note:", disclaimerText: "This is a preliminary assessment by an educational system. The final decision is made by the bank after a full review.",
+      guideEyebrow: "Guide", guideTitle: "What do the fields mean?", guideSubtitle: "Values in parentheses form a ready test example.",
+      gLoanAmntTitle: "Loan Amount", gLoanAmntDesc: "Requested principal loan amount.", exLoanAmnt: "(12000)",
+      gTermTitle: "Loan Term", gTermDesc: "Number of repayment months (36 or 60).", exTerm: "(36)",
+      gAprTitle: "APR Rate", gAprDesc: "Annual percentage rate for payment calculation.", exApr: "(9.5%)",
+      gAnnualIncTitle: "Annual Income", gAnnualIncDesc: "Gross annual borrower income before taxes.", exAnnualInc: "(72000)",
+      gDtiTitle: "DTI (Debt-to-Income)", gDtiDesc: "Current debt payments as a share of gross monthly income.", exDti: "(18%)",
+      gFicoTitle: "FICO Score", gFicoDesc: "Standard creditworthiness score on the US FICO scale (300–850).", exFico: "(710)",
+      gEmpLengthTitle: "Employment Length", gEmpLengthDesc: "Duration of employment at current job in years.", exEmpLength: "(6)",
+      gDependentsTitle: "Dependents", gDependentsDesc: "Number of financially dependent persons (affects minimum disposable income).", exDependents: "(1)",
+      gHousingTitle: "Housing Status", gHousingDesc: "Rented, owned, or mortgaged property.", exHousing: "(Rent)",
+      gPurposeTitle: "Loan Purpose", gPurposeDesc: "Primary stated purpose of financing (consolidation, credit card, renovation, etc.).", exPurpose: "(Consolidation)",
+      gVerificationTitle: "Income Verification", gVerificationDesc: "Status of documentary income verification by the lender.", exVerification: "(Verified)",
+      gEmploymentTitle: "Employment Type", gEmploymentDesc: "Contractual employment arrangement used in policy rules.", exEmployment: "(Fixed-term)",
       kbTitle: "Client Knowledge Base", kbSubtitle: "Key information on requirements, review stages, and regulatory banking standards.",
       kbTabDocs: "1. Required Documents",
       kbContentDocs: "Typical requirements include: national passport or residence permit covering the loan duration, employer income certificate (last 3–6 months) or bank statements with salary deposits, and documentation of existing active debts.",
@@ -793,7 +918,9 @@
         serverData.top_features.forEach((f) => {
           const isInc = f.direction.includes("increases") || f.contribution > 0;
           const badgeClass = isInc ? "xai-factor-bad" : "xai-factor-ok";
-          factorsHtml += `<div>• ${f.feature}: <span class="xai-factor-badge ${badgeClass}">${f.direction}</span></div>`;
+          const featName = f[`feature_${lang}`] || f.feature;
+          const dirText = f[`direction_${lang}`] || f.direction;
+          factorsHtml += `<div>• ${featName}: <span class="xai-factor-badge ${badgeClass}">${dirText}</span></div>`;
         });
       }
 

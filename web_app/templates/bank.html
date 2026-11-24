@@ -272,10 +272,10 @@
       </div>
       <section class="panel">
         <h3 data-i18n="shapHeading">Що вплинуло на прогноз ML</h3>
-        <p class="muted">{{ explanation.note }}</p>
+        <p class="muted" data-i18n="shapNote">{{ explanation.note }}</p>
         {% if explanation_chart %}
           <div class="legend"><span><i style="background:var(--bad)"></i><span data-i18n="shapInc">збільшує ризик</span></span><span><i style="background:var(--accent)"></i><span data-i18n="shapDec">зменшує ризик</span></span></div>
-          {% for item in explanation_chart %}<div class="shap-row"><div class="shap-meta"><span class="shap-feature">{{ item.feature }}</span><span class="shap-direction">{{ item.direction }} · {{ item.contribution_to_default | round(5) }}</span></div><div class="shap-track"><span class="shap-bar {{ 'positive' if item.contribution_to_default >= 0 else 'negative' }}" style="--width: {{ item.bar_percent }}%"></span></div></div>{% endfor %}
+          {% for item in explanation_chart %}<div class="shap-row"><div class="shap-meta"><span class="shap-feature" data-feat-uk="{{ item.feature_uk or item.feature }}" data-feat-pl="{{ item.feature_pl or item.feature }}" data-feat-en="{{ item.feature_en or item.feature }}">{{ item.feature }}</span><span class="shap-direction" data-dir-uk="{{ item.direction_uk or item.direction }}" data-dir-pl="{{ item.direction_pl or item.direction }}" data-dir-en="{{ item.direction_en or item.direction }}" data-val="{{ item.contribution_to_default | round(5) }}">{{ item.direction_uk or item.direction }} · {{ item.contribution_to_default | round(5) }}</span></div><div class="shap-track"><span class="shap-bar {{ 'positive' if item.contribution_to_default >= 0 else 'negative' }}" style="--width: {{ item.bar_percent }}%"></span></div></div>{% endfor %}
         {% else %}
           <p class="muted" data-i18n="shapUnavailable">Числові SHAP contributions для цього artifact недоступні; вигадані пояснення не показуються.</p>
         {% endif %}
@@ -302,24 +302,60 @@
       <span aria-hidden="true">☰</span> <span class="toggle-text" data-i18n="guideCollapse">Згорнути довідник</span>
     </button>
     <div class="guide-content">
-      <span class="eyebrow" data-i18n="guideEyebrow">Довідник</span>
-      <h2 style="font-size:1.2rem" data-i18n="guideTitle">Що означають поля?</h2>
-      <p class="muted" style="font-size:.78rem" data-i18n="guideSubtitle">Значення в дужках утворюють готовий тестовий приклад.</p>
+      <span class="eyebrow" data-i18n="analystCardEyebrow">Панель комплаєнсу</span>
+      <h2 style="font-size:1.2rem" data-i18n="analystCardTitle">Картка аналітика</h2>
+      <p class="muted" style="font-size:.78rem" data-i18n="analystCardSubtitle">Регуляторні ліміти KNF, аудит за EU AI Act та параметри активної моделі ML.</p>
+
       <div class="guide-section">
-        <div class="guide-item"><strong data-i18n="gLoanAmntTitle">Сума кредиту</strong><p><span data-i18n="gLoanAmntDesc">Запитана основна сума кредиту.</span> <span class="example">(12000)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gTermTitle">Строк кредиту</strong><p><span data-i18n="gTermDesc">Кількість місяців повернення (36 або 60).</span> <span class="example">(36)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gAprTitle">Ставка APR</strong><p><span data-i18n="gAprDesc">Річна процентна ставка для розрахунку платежу; не є ML-ознакою.</span> <span class="example">(9.5%)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gAnnualIncTitle">Річний дохід</strong><p><span data-i18n="gAnnualIncDesc">Валовий річний дохід заявника до сплати податків.</span> <span class="example">(72000)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gDtiTitle">DTI (Debt-to-Income)</strong><p><span data-i18n="gDtiDesc">Частка поточних боргових виплат у щомісячному доході.</span> <span class="example">(18%)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gFicoTitle">Рейтинг FICO</strong><p><span data-i18n="gFicoDesc">Оцінка кредитоспроможності позичальника за шкалою FICO (300–850).</span> <span class="example">(710)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gEmpLengthTitle">Стаж роботи</strong><p><span data-i18n="gEmpLengthDesc">Тривалість трудового стажу на поточному місці в роках.</span> <span class="example">(6)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gDependentsTitle">Кількість утриманців</strong><p><span data-i18n="gDependentsDesc">Кількість фінансово залежних осіб (впливає на прожитковий мінімум).</span> <span class="example">(1)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gHousingTitle">Житловий статус</strong><p><span data-i18n="gHousingDesc">Оренда, власне житло або іпотека.</span> <span class="example">(Оренда)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gPurposeTitle">Мета кредиту</strong><p><span data-i18n="gPurposeDesc">Цільове призначення кредиту (консолідація, картка, ремонт тощо).</span> <span class="example">(Консолідація)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gVerificationTitle">Підтвердження доходу</strong><p><span data-i18n="gVerificationDesc">Статус документальної верифікації доходів.</span> <span class="example">(Підтверджено)</span></p></div>
-        <div class="guide-item"><strong data-i18n="gEmploymentTitle">Тип зайнятості</strong><p><span data-i18n="gEmploymentDesc">Форма зайнятості для бізнес-правил (безстроковий договір, B2B тощо).</span> <span class="example">(Строковий)</span></p></div>
+        <h3 data-i18n="knfHeading">Регуляторні пороги KNF</h3>
+        <div class="guide-item">
+          <strong data-i18n="knfDstiTitle">Ліміти DSTI (40% / 50%)</strong>
+          <p data-i18n="knfDstiDesc">DSTI ≤ 40% для доходу нижче середнього по регіону; DSTI ≤ 50% для доходу вище середнього. Перевищення блокує видачу (Hard Stop).</p>
+        </div>
+        <div class="guide-item">
+          <strong data-i18n="knfDtiTitle">Максимальний початковий DTI</strong>
+          <p data-i18n="knfDtiDesc">Поточне навантаження до взяття кредиту не повинно перевищувати 50%. Поріг 60% викликає негайну зупинку.</p>
+        </div>
+        <div class="guide-item">
+          <strong data-i18n="knfMinIncomeTitle">Прожитковий мінімум (Cash reserve)</strong>
+          <p data-i18n="knfMinIncomeDesc">Залишок після виплат: не менше 1200 PLN на одного заявника + 800 PLN на кожного утриманця.</p>
+        </div>
       </div>
-      <div class="guide-section"><h3 data-i18n="gSectionResultsTitle">Як читати результат</h3>
+
+      <div class="guide-section">
+        <h3 data-i18n="euAiActHeading">Аудит EU AI Act</h3>
+        <div class="guide-item">
+          <strong data-i18n="aiRiskClassTitle">Класифікація ризику</strong>
+          <p data-i18n="aiRiskClassDesc">High-Risk AI System (Annex III, категорія 5b: кредитоспроможність фізичних осіб).</p>
+        </div>
+        <div class="guide-item">
+          <strong data-i18n="aiHitlTitle">Контроль людини (HITL)</strong>
+          <p data-i18n="aiHitlDesc">Обов'язкова валідація кредитного експерта (Human-in-the-loop). Автоматичні юридично зобов'язуючі відмови заборонені.</p>
+        </div>
+        <div class="guide-item">
+          <strong data-i18n="aiTransparencyTitle">Прозорість та SHAP</strong>
+          <p data-i18n="aiTransparencyDesc">Кожна оцінка P(Default) супроводжується декомпозицією SHAP без галюцинацій та прихованих ваг.</p>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3 data-i18n="mlMetaHeading">Параметри активної ML-моделі</h3>
+        <div class="guide-item">
+          <strong data-i18n="mlModelArchTitle">Архітектура моделі</strong>
+          <p data-i18n="mlModelArchDesc">Калібрований ансамбль дерев / LinearExplainer з оцінкою P(Default) у діапазоні [0, 1].</p>
+        </div>
+        <div class="guide-item">
+          <strong data-i18n="mlTrainingDataTitle">Тренувальний датасет</strong>
+          <p data-i18n="mlTrainingDataDesc">US LendingClub (ринкові дані 36/60 міс.). Тестовий приклад: 12000 PLN, 36 міс., FICO 710.</p>
+        </div>
+        <div class="guide-item">
+          <strong data-i18n="mlCurrencyTitle">Конвертація валют</strong>
+          <p data-i18n="mlCurrencyDesc">Суми заявки в PLN переводяться в USD за фіксованим коефіцієнтом для сумісності з ознаками моделі.</p>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <h3 data-i18n="gSectionResultsTitle">Як читати результат</h3>
         <div class="guide-item"><strong>P(Default)</strong><p data-i18n="gPDefaultDesc">Оцінена моделлю ML ймовірність дефолту (клас 1 — Charged Off / Default).</p></div>
         <div class="guide-item"><strong>DSTI</strong><p data-i18n="gDstiDesc">Частка всіх платежів, включно з новим кредитом, у місячному доході.</p></div>
         <div class="guide-item"><strong data-i18n="gShapLabel">SHAP</strong><p data-i18n="gShapDesc">Напрям і сила впливу кожної ознаки саме на ML-оцінку ймовірності дефолту.</p></div>
@@ -370,26 +406,27 @@
       cardPayment: "Новий місячний платіж", cardDsti: "DSTI після нового кредиту", cardCash: "Вільний дохід на місяць",
       hardStops: "Причини зупинки / ручної перевірки", softFlags: "М'які policy-попередження",
       shapHeading: "Що вплинуло на прогноз ML",
+      shapNote: "SHAP пояснює виключно прогноз ризику моделі ML.",
       shapInc: "збільшує ризик", shapDec: "зменшує ризик",
       shapUnavailable: "Числові SHAP contributions для цього artifact недоступні; вигадані пояснення не показуються.",
       emptyEyebrow: "Початок роботи", emptyTitle: "Заповніть заявку зліва",
       emptyDesc: "Скористайтеся власними даними або кнопкою «Заповнити приклад». Результат з'явиться тут без перезавантаження моделі.",
       emptyStep1: "Введіть параметри", emptyStep2: "Запустіть оцінку", emptyStep3: "Перегляньте ризик і пояснення",
       guideCollapse: "Згорнути довідник", guideExpand: "Розгорнути довідник",
-      guideEyebrow: "Довідник", guideTitle: "Що означають поля?",
-      guideSubtitle: "Значення в дужках утворюють готовий тестовий приклад.",
-      gLoanAmntTitle: "Сума кредиту", gLoanAmntDesc: "Запитана основна сума кредиту.",
-      gTermTitle: "Строк кредиту", gTermDesc: "Кількість місяців повернення (36 або 60).",
-      gAprTitle: "Ставка APR", gAprDesc: "Річна процентна ставка для розрахунку платежу; не є ML-ознакою.",
-      gAnnualIncTitle: "Річний дохід", gAnnualIncDesc: "Валовий річний дохід заявника до сплати податків.",
-      gDtiTitle: "DTI (Debt-to-Income)", gDtiDesc: "Частка поточних боргових виплат у щомісячному доході.",
-      gFicoTitle: "Рейтинг FICO", gFicoDesc: "Оцінка кредитоспроможності позичальника за шкалою FICO (300–850).",
-      gEmpLengthTitle: "Стаж роботи", gEmpLengthDesc: "Тривалість трудового стажу на поточному місці в роках.",
-      gDependentsTitle: "Кількість утриманців", gDependentsDesc: "Кількість фінансово залежних осіб (впливає на прожитковий мінімум).",
-      gHousingTitle: "Житловий статус", gHousingDesc: "Оренда, власне житло або іпотека.",
-      gPurposeTitle: "Мета кредиту", gPurposeDesc: "Цільове призначення кредиту (консолідація, картка, ремонт тощо).",
-      gVerificationTitle: "Підтвердження доходу", gVerificationDesc: "Статус документальної верифікації доходів.",
-      gEmploymentTitle: "Тип зайнятості", gEmploymentDesc: "Форма зайнятості для бізнес-правил (безстроковий договір, B2B тощо).",
+      analystCardEyebrow: "Панель комплаєнсу", analystCardTitle: "Картка аналітика",
+      analystCardSubtitle: "Регуляторні ліміти KNF, аудит за EU AI Act та параметри активної моделі ML.",
+      knfHeading: "Регуляторні пороги KNF",
+      knfDstiTitle: "Ліміти DSTI (40% / 50%)", knfDstiDesc: "DSTI ≤ 40% для доходу нижче середнього по регіону; DSTI ≤ 50% для доходу вище середнього. Перевищення блокує видачу (Hard Stop).",
+      knfDtiTitle: "Максимальний початковий DTI", knfDtiDesc: "Поточне навантаження до взяття кредиту не повинно перевищувати 50%. Поріг 60% викликає негайну зупинку.",
+      knfMinIncomeTitle: "Прожитковий мінімум (Cash reserve)", knfMinIncomeDesc: "Залишок після виплат: не менше 1200 PLN на одного заявника + 800 PLN на кожного утриманця.",
+      euAiActHeading: "Аудит EU AI Act",
+      aiRiskClassTitle: "Класифікація ризику", aiRiskClassDesc: "High-Risk AI System (Annex III, категорія 5b: кредитоспроможність фізичних осіб).",
+      aiHitlTitle: "Контроль людини (HITL)", aiHitlDesc: "Обов'язкова валідація кредитного експерта (Human-in-the-loop). Автоматичні юридично зобов'язуючі відмови заборонені.",
+      aiTransparencyTitle: "Прозорість та SHAP", aiTransparencyDesc: "Кожна оцінка P(Default) супроводжується декомпозицією SHAP без галюцинацій та прихованих ваг.",
+      mlMetaHeading: "Параметри активної ML-моделі",
+      mlModelArchTitle: "Архітектура моделі", mlModelArchDesc: "Калібрований ансамбль дерев / LinearExplainer з оцінкою P(Default) у діапазоні [0, 1].",
+      mlTrainingDataTitle: "Тренувальний датасет", mlTrainingDataDesc: "US LendingClub (ринкові дані 36/60 міс.). Тестовий приклад: 12000 PLN, 36 міс., FICO 710.",
+      mlCurrencyTitle: "Конвертація валют", mlCurrencyDesc: "Суми заявки в PLN переводяться в USD за фіксованим коефіцієнтом для сумісності з ознаками моделі.",
       gSectionResultsTitle: "Як читати результат",
       gPDefaultDesc: "Оцінена моделлю ML ймовірність дефолту (клас 1 — Charged Off / Default).",
       gDstiDesc: "Частка всіх платежів, включно з новим кредитом, у місячному доході.",
@@ -429,26 +466,27 @@
       cardPayment: "Nowa rata miesięczna", cardDsti: "DSTI po nowym kredycie", cardCash: "Dochód rozporządzalny miesięcznie",
       hardStops: "Powody blokady / weryfikacji manualnej", softFlags: "Ostrzeżenia polityki kredytowej",
       shapHeading: "Wpływ cech na predykcję ML (SHAP)",
+      shapNote: "SHAP wyjaśnia wyłącznie predykcję ryzyka modelu ML.",
       shapInc: "zwiększa ryzyko", shapDec: "zmniejsza ryzyko",
       shapUnavailable: "Liczbowe wartości SHAP dla tego artefaktu są niedostępne; sztuczne objaśnienia nie są wyświetlane.",
       emptyEyebrow: "Rozpoczęcie pracy", emptyTitle: "Wypełnij wniosek po lewej",
       emptyDesc: "Wprowadź własne parametry lub użyj przycisku «Wypełnij przykład». Wynik pojawi się tutaj bez ponownego ładowania modelu.",
       emptyStep1: "Wprowadź parametry", emptyStep2: "Uruchom ocenę", emptyStep3: "Przeanalizuj ryzyko i objaśnienie",
       guideCollapse: "Zwiń przewodnik", guideExpand: "Rozwiń przewodnik",
-      guideEyebrow: "Przewodnik", guideTitle: "Co oznaczają pola?",
-      guideSubtitle: "Wartości w nawiasach tworzą gotowy przykład testowy.",
-      gLoanAmntTitle: "Kwota kredytu", gLoanAmntDesc: "Wnioskowana kwota główna kredytu.",
-      gTermTitle: "Okres spłaty", gTermDesc: "Liczba miesięcy spłaty pożyczki (36 lub 60).",
-      gAprTitle: "Stopa APR", gAprDesc: "Roczna stopa oprocentowania do obliczenia raty; nie jest cechą modelu ML.",
-      gAnnualIncTitle: "Dochód roczny", gAnnualIncDesc: "Roczny dochód brutto wnioskodawcy przed opodatkowaniem.",
-      gDtiTitle: "DTI (Debt-to-Income)", gDtiDesc: "Wskaźnik obciążenia dochodu ratami istniejących zobowiązań.",
-      gFicoTitle: "Ocena FICO", gFicoDesc: "Podstawowa ocena scoringowa wiarygodności kredytowej w skali FICO (300–850).",
-      gEmpLengthTitle: "Staż pracy", gEmpLengthDesc: "Staż pracy u obecnego pracodawcy w latach.",
-      gDependentsTitle: "Osoby na utrzymaniu", gDependentsDesc: "Liczba osób na utrzymaniu wnioskodawcy (wpływa na minimum socjalne).",
-      gHousingTitle: "Status mieszkaniowy", gHousingDesc: "Wynajem, własność lub kredyt hipoteczny.",
-      gPurposeTitle: "Cel kredytu", gPurposeDesc: "Główny cel finansowania (konsolidacja, karta kredytowa, remont itp.).",
-      gVerificationTitle: "Weryfikacja dochodu", gVerificationDesc: "Stopień zweryfikowania deklarowanych dochodów przez instytucję.",
-      gEmploymentTitle: "Forma zatrudnienia", gEmploymentDesc: "Forma prawna zatrudnienia wykorzystywana w regułach polityki.",
+      analystCardEyebrow: "Panel zgodności", analystCardTitle: "Karta analityka",
+      analystCardSubtitle: "Limity regulacyjne KNF, audyt EU AI Act oraz parametry aktywnego modelu ML.",
+      knfHeading: "Progi regulacyjne KNF",
+      knfDstiTitle: "Limity DSTI (40% / 50%)", knfDstiDesc: "DSTI ≤ 40% dla dochodów poniżej średniej; DSTI ≤ 50% dla dochodów powyżej średniej. Przekroczenie blokuje wniosek (Hard Stop).",
+      knfDtiTitle: "Maksymalny początkowy DTI", knfDtiDesc: "Wyjściowe obciążenie dochodu przed nowym kredytem nie może przekraczać 50%. Poziom 60% oznacza blokadę.",
+      knfMinIncomeTitle: "Minimum socjalne (Cash reserve)", knfMinIncomeDesc: "Dochód rozporządzalny po spłacie: minimum 1200 PLN na wnioskodawcę + 800 PLN na każdą osobę na utrzymaniu.",
+      euAiActHeading: "Audyt EU AI Act",
+      aiRiskClassTitle: "Klasyfikacja ryzyka", aiRiskClassDesc: "High-Risk AI System (Annex III, kategoria 5b: ocena zdolności kredytowej osób fizycznych).",
+      aiHitlTitle: "Nadzór człowieka (HITL)", aiHitlDesc: "Obowiązkowy udział analityka kredytowego (Human-in-the-loop). Zakaz automatycznych, wiążących prawnie decyzji odmownych.",
+      aiTransparencyTitle: "Przejrzystość i SHAP", aiTransparencyDesc: "Każde oszacowanie P(Default) posiada jawną dekompozycję addytywną SHAP bez halucynacji.",
+      mlMetaHeading: "Parametry modelu ML",
+      mlModelArchTitle: "Architektura modelu", mlModelArchDesc: "Kalibrowany zespół drzew decyzyjnych / LinearExplainer szacujący prawdopodobieństwo P(Default) w przedziale [0, 1].",
+      mlTrainingDataTitle: "Zbiór treningowy", mlTrainingDataDesc: "US LendingClub (dane rynkowe 36/60 mies.). Przykład testowy: 12000 PLN, 36 mies., FICO 710.",
+      mlCurrencyTitle: "Konwersja walutowa", mlCurrencyDesc: "Wartości wniosku w PLN przeliczane są na USD według stałego kursu dla spójności z cechami modelu.",
       gSectionResultsTitle: "Jak interpretować wyniki",
       gPDefaultDesc: "Oszacowane przez model ML prawdopodobieństwo niewypłacalności (klasa 1).",
       gDstiDesc: "Wskaźnik obsługi długu: relacja sumy wszystkich rat (w tym nowej) do dochodu.",
@@ -488,26 +526,27 @@
       cardPayment: "New Monthly Payment", cardDsti: "DSTI After New Loan", cardCash: "Monthly Disposable Income",
       hardStops: "Reasons for Stop / Manual Review", softFlags: "Soft Policy Warnings",
       shapHeading: "What Influenced the ML Prediction",
+      shapNote: "SHAP explains the ML default-risk prediction only.",
       shapInc: "increases risk", shapDec: "reduces risk",
       shapUnavailable: "Numerical SHAP contributions are unavailable for this artifact; fabricated explanations are not displayed.",
       emptyEyebrow: "Getting Started", emptyTitle: "Fill out the application on the left",
       emptyDesc: "Enter your own parameters or click «Fill Example». The result will appear here without reloading the model.",
       emptyStep1: "Enter parameters", emptyStep2: "Run evaluation", emptyStep3: "Review risk and explanations",
       guideCollapse: "Collapse guide", guideExpand: "Expand guide",
-      guideEyebrow: "Guide", guideTitle: "What do the fields mean?",
-      guideSubtitle: "Values in parentheses form a ready test example.",
-      gLoanAmntTitle: "Loan Amount", gLoanAmntDesc: "Requested principal loan amount.",
-      gTermTitle: "Loan Term", gTermDesc: "Number of repayment months (36 or 60).",
-      gAprTitle: "APR Rate", gAprDesc: "Annual percentage rate for payment calculation; not an ML feature.",
-      gAnnualIncTitle: "Annual Income", gAnnualIncDesc: "Gross annual borrower income before taxes.",
-      gDtiTitle: "DTI (Debt-to-Income)", gDtiDesc: "Current debt payments as a share of gross monthly income.",
-      gFicoTitle: "FICO Score", gFicoDesc: "Standard creditworthiness score on the US FICO scale (300–850).",
-      gEmpLengthTitle: "Employment Length", gEmpLengthDesc: "Duration of employment at current job in years.",
-      gDependentsTitle: "Dependents", gDependentsDesc: "Number of financially dependent persons (affects minimum disposable income).",
-      gHousingTitle: "Housing Status", gHousingDesc: "Rented, owned, or mortgaged property.",
-      gPurposeTitle: "Loan Purpose", gPurposeDesc: "Primary stated purpose of financing (consolidation, credit card, renovation, etc.).",
-      gVerificationTitle: "Income Verification", gVerificationDesc: "Status of documentary income verification by the lender.",
-      gEmploymentTitle: "Employment Type", gEmploymentDesc: "Contractual employment arrangement used in policy rules.",
+      analystCardEyebrow: "Compliance Panel", analystCardTitle: "Analyst Card",
+      analystCardSubtitle: "KNF regulatory limits, EU AI Act compliance audit, and active ML model parameters.",
+      knfHeading: "KNF Regulatory Thresholds",
+      knfDstiTitle: "DSTI Limits (40% / 50%)", knfDstiDesc: "DSTI ≤ 40% for below-average income; DSTI ≤ 50% for above-average income. Exceeding triggers a hard policy stop.",
+      knfDtiTitle: "Max Initial DTI", knfDtiDesc: "Current debt burden before new loan must not exceed 50%. A level of 60% leads to immediate refusal.",
+      knfMinIncomeTitle: "Subsistence Minimum (Cash reserve)", knfMinIncomeDesc: "Disposable income after payments: at least 1200 PLN per applicant + 800 PLN per dependent.",
+      euAiActHeading: "EU AI Act Compliance",
+      aiRiskClassTitle: "Risk Classification", aiRiskClassDesc: "High-Risk AI System (Annex III, category 5b: creditworthiness evaluation of natural persons).",
+      aiHitlTitle: "Human Oversight (HITL)", aiHitlDesc: "Human-in-the-loop credit analyst review mandatory. Fully automated adverse legal decisions strictly prohibited.",
+      aiTransparencyTitle: "Explainability & SHAP", aiTransparencyDesc: "Each P(Default) estimate provides transparent additive SHAP attribution without hallucinated factors.",
+      mlMetaHeading: "Active ML Model Parameters",
+      mlModelArchTitle: "Model Architecture", mlModelArchDesc: "Calibrated decision tree ensemble / LinearExplainer estimating P(Default) probability in [0, 1].",
+      mlTrainingDataTitle: "Training Dataset", mlTrainingDataDesc: "US LendingClub (market data for 36/60 mo.). Test example: 12000 PLN, 36 mo., FICO 710.",
+      mlCurrencyTitle: "Currency Alignment", mlCurrencyDesc: "Application amounts in PLN are converted to USD at a fixed demo parity for feature compatibility.",
       gSectionResultsTitle: "How to read results",
       gPDefaultDesc: "ML model's calibrated probability of default (class 1 — Charged Off / Default).",
       gDstiDesc: "Debt Service-to-Income: total monthly obligations including new loan over monthly income.",
@@ -529,6 +568,17 @@
     document.querySelectorAll(".dss-status-text, .dss-status-pill").forEach((el) => {
       const raw = el.getAttribute("data-status");
       if (raw && statuses[raw]) { el.textContent = statuses[raw]; }
+    });
+    // Translate SHAP feature labels
+    document.querySelectorAll(".shap-feature").forEach((el) => {
+      const featName = el.getAttribute(`data-feat-${lang}`);
+      if (featName) { el.textContent = featName; }
+    });
+    // Translate SHAP direction labels
+    document.querySelectorAll(".shap-direction").forEach((el) => {
+      const dirName = el.getAttribute(`data-dir-${lang}`);
+      const val = el.getAttribute("data-val");
+      if (dirName && val) { el.textContent = `${dirName} · ${val}`; }
     });
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);

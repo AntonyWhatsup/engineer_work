@@ -30,6 +30,13 @@ def _form_payload(form) -> dict:
     }
 
 
+SHAP_DIRECTIONS = {
+    "pl": {"pos": "zwiększa ryzyko", "neg": "zmniejsza ryzyko"},
+    "uk": {"pos": "збільшує ризик", "neg": "зменшує ризик"},
+    "en": {"pos": "increases risk", "neg": "reduces risk"},
+}
+
+
 def _explanation_chart(explanation) -> list[dict]:
     """Convert SHAP explanation into data for a bar‑chart UI component."""
     if not explanation.top_features:
@@ -39,6 +46,15 @@ def _explanation_chart(explanation) -> list[dict]:
         {
             **item,
             "direction": "increases risk" if item["contribution_to_default"] >= 0 else "reduces risk",
+            "direction_uk": SHAP_DIRECTIONS["uk"]["pos"]
+            if item["contribution_to_default"] >= 0
+            else SHAP_DIRECTIONS["uk"]["neg"],
+            "direction_pl": SHAP_DIRECTIONS["pl"]["pos"]
+            if item["contribution_to_default"] >= 0
+            else SHAP_DIRECTIONS["pl"]["neg"],
+            "direction_en": SHAP_DIRECTIONS["en"]["pos"]
+            if item["contribution_to_default"] >= 0
+            else SHAP_DIRECTIONS["en"]["neg"],
             "bar_percent": round(abs(float(item["contribution_to_default"])) / maximum * 100, 1),
         }
         for item in explanation.top_features
