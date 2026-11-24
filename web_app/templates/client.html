@@ -37,20 +37,23 @@
     .step-num { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06121d; font-weight: 900; font-size: 1rem; margin-bottom: 10px; }
     .step p { font-size: .85rem; margin: 0; color: var(--text); font-weight: 600; }
     /* Form */
+    .form-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field.full { grid-column: 1 / -1; }
     label { display: block; color: #dce7f6; font-size: .84rem; font-weight: 650; margin-bottom: 6px; }
     .field-help { display: block; color: var(--muted); font-size: .72rem; margin-top: 5px; }
-    input, select { width: 100%; min-height: 44px; background: #0a1424; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: 0; }
+    input, select { width: 100%; min-height: 44px; background: #0a1424; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; outline: 0; transition: border-color .2s, box-shadow .2s; }
     input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(69,208,195,.13); }
     .check-row { display: flex; gap: 9px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #0a1424; }
     .check-row input[type="checkbox"] { width: 18px; min-height: 18px; margin-top: 2px; }
     .check-row label { margin: 0; }
-    .btn { border: 0; border-radius: 12px; min-height: 48px; padding: 12px 22px; cursor: pointer; font-weight: 800; font-size: .95rem; }
+    .btn { border: 0; border-radius: 12px; min-height: 48px; padding: 12px 22px; cursor: pointer; font-weight: 800; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all .2s ease; }
+    .btn-sm { min-height: 36px; padding: 6px 14px; font-size: .82rem; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #38b6e9); color: #06121d; }
     .btn-secondary { background: var(--panel-soft); color: var(--text); border: 1px solid var(--line); }
+    .btn-tour-launch { background: rgba(69,208,195,.12); color: var(--accent); border: 1px solid rgba(69,208,195,.4); font-size: .82rem; min-height: 38px; padding: 8px 16px; border-radius: 999px; }
     .btn:hover { filter: brightness(1.08); }
-    .button-row { display: flex; gap: 12px; margin-top: 22px; }
+    .button-row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
     /* Result */
     .result-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .result-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0; }
@@ -67,24 +70,60 @@
     .alert-box.warning { background: rgba(240,184,75,.1); border: 1px solid rgba(240,184,75,.35); }
     .alert-box.danger { background: rgba(240,108,117,.1); border: 1px solid rgba(240,108,117,.4); }
     .alert-box.success { background: rgba(85,201,140,.1); border: 1px solid rgba(85,201,140,.35); }
-    /* Support chat */
-    .support-panel { margin-top: 26px; }
-    .support-panel h3 { margin-bottom: 12px; }
-    .faq-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; cursor: pointer; font-weight: 650; font-size: .88rem; background: #0d192a; }
-    .faq-q:hover { background: #12223a; }
-    .faq-a { padding: 0 16px; max-height: 0; overflow: hidden; transition: max-height .25s ease, padding .25s ease; color: var(--muted); font-size: .84rem; line-height: 1.55; }
-    .faq-item.open .faq-a { max-height: 300px; padding: 12px 16px 16px; }
-    .faq-item.open .faq-q .faq-arrow { transform: rotate(180deg); }
-    .faq-arrow { transition: transform .2s; }
+    /* Accordion / Knowledge Base */
+    .knowledge-panel, .support-panel { margin-top: 26px; }
+    .accordion-item, .faq-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #0d192a; }
+    .accordion-header, .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; cursor: pointer; font-weight: 650; font-size: .88rem; background: #0d192a; user-select: none; transition: background .18s; }
+    .accordion-header:hover, .faq-q:hover { background: #12223a; }
+    .accordion-body, .faq-a { padding: 0 18px; max-height: 0; overflow: hidden; transition: max-height .28s ease, padding .28s ease; color: var(--muted); font-size: .84rem; line-height: 1.58; }
+    .accordion-item.open .accordion-body, .faq-item.open .faq-a { max-height: 500px; padding: 14px 18px 18px; border-top: 1px solid rgba(39,58,85,.5); }
+    .accordion-item.open .accordion-arrow, .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .accordion-arrow, .faq-arrow { transition: transform .2s; }
     .nav-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: .78rem; font-weight: 600; }
     .nav-link:hover { color: var(--accent); }
     .validation-alert { background: rgba(240,108,117,.12); border: 1px solid rgba(240,108,117,.5); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+
+    /* Interactive Guided Tour Popover */
+    .tour-highlight { position: relative; z-index: 1000; box-shadow: 0 0 0 4px var(--accent), 0 0 25px rgba(69,208,195,.4) !important; border-color: var(--accent) !important; background: #112036 !important; }
+    .tour-overlay { position: fixed; inset: 0; background: rgba(6,12,23,.72); backdrop-filter: blur(2px); z-index: 998; display: none; }
+    .tour-overlay.active { display: block; }
+    .tour-card { position: fixed; z-index: 1001; background: #132238; border: 1px solid var(--accent); border-radius: 14px; padding: 18px 20px; width: 340px; max-width: calc(100vw - 32px); box-shadow: 0 14px 38px rgba(0,0,0,.6); display: none; }
+    .tour-card.active { display: block; }
+    .tour-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .tour-card-step { font-size: .72rem; font-weight: 800; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+    .tour-card-title { font-size: .96rem; font-weight: 750; color: var(--text); margin-bottom: 6px; }
+    .tour-card-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+    .tour-card-actions { display: flex; justify-content: space-between; align-items: center; }
+
+    /* Floating XAI Assistant Widget */
+    .xai-widget { position: fixed; bottom: 24px; right: 24px; z-index: 990; font-family: inherit; }
+    .xai-toggle-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; color: #06121d; font-size: 1.5rem; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 25px rgba(69,208,195,.35); transition: transform .2s, box-shadow .2s; }
+    .xai-toggle-btn:hover { transform: scale(1.06); box-shadow: 0 10px 30px rgba(69,208,195,.5); }
+    .xai-chat-window { position: absolute; bottom: 68px; right: 0; width: 380px; max-width: calc(100vw - 32px); height: 520px; max-height: calc(100vh - 100px); background: #0f1c2e; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; transform: scale(0.92); opacity: 0; pointer-events: none; transform-origin: bottom right; transition: all .24s cubic-bezier(.16,1,.3,1); }
+    .xai-chat-window.open { transform: scale(1); opacity: 1; pointer-events: auto; }
+    .xai-chat-header { padding: 14px 18px; background: #132238; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .xai-chat-header h4 { margin: 0; font-size: .92rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .xai-chat-header h4 span { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .xai-close-btn { background: transparent; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 2px 6px; }
+    .xai-close-btn:hover { color: var(--text); }
+    .xai-chat-body { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: .84rem; }
+    .xai-msg { padding: 12px 14px; border-radius: 12px; line-height: 1.5; max-width: 90%; }
+    .xai-msg.bot { background: #16263e; border: 1px solid var(--line); color: var(--text); align-self: flex-start; }
+    .xai-msg.user { background: var(--accent); color: #06121d; font-weight: 600; align-self: flex-end; }
+    .xai-quick-questions { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .xai-quick-btn { background: #091320; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; text-align: left; color: var(--accent); font-size: .78rem; font-weight: 600; cursor: pointer; transition: all .18s; }
+    .xai-quick-btn:hover { background: #14253e; border-color: var(--accent); color: #fff; }
+    .xai-factor-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .72rem; margin-top: 4px; font-weight: 700; }
+    .xai-factor-bad { background: rgba(240,108,117,.2); color: var(--bad); }
+    .xai-factor-ok { background: rgba(85,201,140,.2); color: var(--ok); }
+
     /* Responsive */
     @media (max-width: 700px) {
       .top-bar { flex-direction: column; gap: 10px; padding: 14px 18px; }
       .page { padding: 20px 14px 40px; }
       .steps, .form-grid, .info-grid { grid-template-columns: 1fr; }
+      .xai-widget { bottom: 16px; right: 16px; }
+      .xai-chat-window { width: calc(100vw - 32px); height: 460px; }
     }
   </style>
 </head>
@@ -125,46 +164,51 @@
 
     <!-- Application Form -->
     <div class="panel">
-      <h3 data-i18n="formTitle">Ваші дані</h3>
-      <p class="muted" style="font-size:.84rem" data-i18n="formDesc">Введіть інформацію для попередньої оцінки кредитоспроможності.</p>
+      <div class="form-header-row">
+        <div>
+          <h3 data-i18n="formTitle" style="margin-bottom:4px">Ваші дані</h3>
+          <p class="muted" style="font-size:.84rem; margin:0" data-i18n="formDesc">Введіть інформацію для попередньої оцінки кредитоспроможності.</p>
+        </div>
+        <button type="button" id="start-tour-btn" class="btn btn-tour-launch" data-i18n="btnTour">🧭 Пройти гід по заявці</button>
+      </div>
       <form method="post" novalidate id="client-form">
         <div class="form-grid">
-          <div class="field">
+          <div class="field" id="field-loan_amnt">
             <label for="loan_amnt" data-i18n="lblLoanAmnt">Бажана сума кредиту (PLN)</label>
             <input id="loan_amnt" name="loan_amnt" type="number" min="0" step="0.01" placeholder="12000" value="{{ data.loan_amnt if data else '' }}">
           </div>
-          <div class="field">
+          <div class="field" id="field-term">
             <label for="term" data-i18n="lblTerm">На який термін</label>
             <select id="term" name="term">
               <option value="36" data-i18n="optTerm36" {% if data and data.term|string == '36' %}selected{% endif %}>36 місяців (3 роки)</option>
               <option value="60" data-i18n="optTerm60" {% if data and data.term|string == '60' %}selected{% endif %}>60 місяців (5 років)</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field" id="field-apr">
             <label for="apr" data-i18n="lblApr">Процентна ставка, %</label>
             <input id="apr" name="apr" type="number" min="0" max="100" step="0.01" placeholder="9.5" value="{{ data.apr if data else '10' }}">
             <small class="field-help" data-i18n="helpApr">Річна процентна ставка (APR)</small>
           </div>
-          <div class="field">
+          <div class="field" id="field-annual_inc">
             <label for="annual_inc" data-i18n="lblAnnualInc">Ваш річний дохід (PLN)</label>
             <input id="annual_inc" name="annual_inc" type="number" min="0" step="0.01" placeholder="72000" value="{{ data.annual_inc if data else '' }}">
             <small class="field-help" data-i18n="helpAnnualInc">Дохід до сплати податків</small>
           </div>
-          <div class="field">
+          <div class="field" id="field-dti">
             <label for="dti" data-i18n="lblDti">Частка існуючих виплат, %</label>
             <input id="dti" name="dti" type="number" min="0" max="100" step="0.01" placeholder="18" value="{{ data.dti if data else '' }}">
             <small class="field-help" data-i18n="helpDti">Скільки % доходу йде на поточні кредити</small>
           </div>
-          <div class="field">
+          <div class="field" id="field-fico">
             <label for="fico_range_low" data-i18n="lblFico">Кредитний рейтинг (300–850)</label>
             <input id="fico_range_low" name="fico_range_low" type="number" min="300" max="850" step="1" placeholder="710" value="{{ data.fico_range_low if data else '' }}">
             <small class="field-help" data-i18n="helpFico">Бал FICO або аналогічний скоринг</small>
           </div>
-          <div class="field">
+          <div class="field" id="field-emp_length">
             <label for="emp_length" data-i18n="lblEmpLength">Стаж роботи (років)</label>
             <input id="emp_length" name="emp_length" type="number" min="0" max="50" step="0.1" placeholder="6" value="{{ data.emp_length if data else '5' }}">
           </div>
-          <div class="field">
+          <div class="field" id="field-dependents">
             <label for="num_dependents" data-i18n="lblDependents">Утриманці (кількість)</label>
             <input id="num_dependents" name="num_dependents" type="number" min="0" max="20" step="1" placeholder="1" value="{{ data.num_dependents if data else '0' }}">
           </div>
@@ -265,6 +309,36 @@
     </div>
     {% endif %}
 
+    <!-- Knowledge Base (3 tabs / accordions) -->
+    <div class="panel knowledge-panel">
+      <h3 data-i18n="kbTitle">База знань клієнта</h3>
+      <p class="muted" style="font-size:.84rem" data-i18n="kbSubtitle">Ключова інформація про вимоги, етапи розгляду та банківські регуляції.</p>
+
+      <div class="accordion-item open">
+        <div class="accordion-header">
+          <span data-i18n="kbTabDocs">1. Необхідні документи</span>
+          <span class="accordion-arrow">▾</span>
+        </div>
+        <div class="accordion-body" data-i18n="kbContentDocs"></div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span data-i18n="kbTabStages">2. Етапи оформлення кредиту</span>
+          <span class="accordion-arrow">▾</span>
+        </div>
+        <div class="accordion-body" data-i18n="kbContentStages"></div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span data-i18n="kbTabKnf">3. Правила KNF (DSTI 40% / 50%)</span>
+          <span class="accordion-arrow">▾</span>
+        </div>
+        <div class="accordion-body" data-i18n="kbContentKnf"></div>
+      </div>
+    </div>
+
     <!-- Support / FAQ section -->
     <div class="panel support-panel">
       <h3 data-i18n="supportTitle">Часті запитання</h3>
@@ -293,6 +367,72 @@
     </div>
   </div>
 
+  <!-- Tour Overlay and Card -->
+  <div class="tour-overlay" id="tour-overlay"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true">
+    <div class="tour-card-header">
+      <span class="tour-card-step" id="tour-step-indicator">КРОК 1 / 6</span>
+      <button type="button" class="btn btn-sm btn-secondary" id="tour-close-btn" style="min-height:26px;padding:2px 8px">✕</button>
+    </div>
+    <div class="tour-card-title" id="tour-title">Сума кредиту</div>
+    <div class="tour-card-desc" id="tour-desc">Вкажіть бажану суму фінансування.</div>
+    <div class="tour-card-actions">
+      <button type="button" class="btn btn-sm btn-secondary" id="tour-prev-btn" data-i18n="tourBtnPrev">Назад</button>
+      <button type="button" class="btn btn-sm btn-primary" id="tour-next-btn" data-i18n="tourBtnNext">Далі</button>
+    </div>
+  </div>
+
+  <!-- Floating XAI Assistant Widget -->
+  <div class="xai-widget" id="xai-widget">
+    <div class="xai-chat-window" id="xai-chat-window">
+      <div class="xai-chat-header">
+        <h4><span></span> <span data-i18n="xaiHeaderTitle">XAI-асистент позичальника</span></h4>
+        <button type="button" class="xai-close-btn" id="xai-close-btn" aria-label="Згорнути">✕</button>
+      </div>
+      <div class="xai-chat-body" id="xai-chat-body">
+        <!-- Messages rendered by JS -->
+      </div>
+    </div>
+    <button type="button" class="xai-toggle-btn" id="xai-toggle-btn" aria-label="Відкрити XAI асистента" title="XAI Асистент">💬</button>
+  </div>
+
+  <!-- Data injected for client XAI explanation -->
+  <script id="xai-data" type="application/json">
+    {
+      "success": {{ 'true' if success else 'false' }},
+      "status": "{{ result.decision.status if success else '' }}",
+      "p_default": {{ probability_default_percent if success else 0 }},
+      "payment": {{ result.policy.indicators.new_monthly_payment | round(2) if success else 0 }},
+      "cash_left": {{ result.policy.indicators.cash_left | round(2) if success else 0 }},
+      "dsti": {{ result.policy.indicators.dsti_after_new_loan | round(2) if success else 0 }},
+      "top_features": [
+        {% if success and explanation_chart %}
+          {% for item in explanation_chart[:4] %}
+            {
+              "feature": "{{ item.feature }}",
+              "direction": "{{ item.direction }}",
+              "contribution": {{ item.contribution_to_default | round(4) }}
+            }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        {% endif %}
+      ],
+      "hard_stops": [
+        {% if success and result.decision.hard_stop_reasons %}
+          {% for reason in result.decision.hard_stop_reasons %}
+            "{{ reason }}"{% if not loop.last %},{% endif %}
+          {% endfor %}
+        {% endif %}
+      ],
+      "soft_flags": [
+        {% if success and result.decision.soft_flag_reasons %}
+          {% for reason in result.decision.soft_flag_reasons %}
+            "{{ reason }}"{% if not loop.last %},{% endif %}
+          {% endfor %}
+        {% endif %}
+      ]
+    }
+  </script>
+
 <script>
   const translations = {
     uk: {
@@ -303,6 +443,7 @@
       step1: "Заповніть дані", step2: "Отримайте оцінку", step3: "Зверніться до консультанта",
       valErrors: "Перевірте введені дані",
       formTitle: "Ваші дані", formDesc: "Введіть інформацію для попередньої оцінки кредитоспроможності.",
+      btnTour: "🧭 Пройти гід по заявці",
       lblLoanAmnt: "Бажана сума кредиту (PLN)", lblTerm: "На який термін",
       lblApr: "Процентна ставка, %", helpApr: "Річна процентна ставка (APR)",
       lblAnnualInc: "Ваш річний дохід (PLN)", helpAnnualInc: "Дохід до сплати податків",
@@ -328,6 +469,13 @@
       msgElevated: "Ваша заявка потребує додаткової перевірки спеціалістом. Це не є відмовою — можливо, знадобляться додаткові документи або уточнення.",
       msgHigh: "На жаль, за поточними параметрами ризик оцінюється як високий. Рекомендуємо звернутися до консультанта для обговорення альтернативних варіантів.",
       disclaimerTitle: "Зверніть увагу:", disclaimerText: "Це попередня оцінка навчальної системи. Остаточне рішення приймає банк після повної перевірки.",
+      kbTitle: "База знань клієнта", kbSubtitle: "Ключова інформація про вимоги, етапи розгляду та банківські регуляції.",
+      kbTabDocs: "1. Необхідні документи",
+      kbContentDocs: "Для розгляду заявки зазвичай потрібні: паспорт громадянина або карта побиту (покриває строк кредиту), довідка про доходи від роботодавця (за останні 3–6 місяців) або виписки з банківського рахунку із зарплатними надходженнями, а також діючі кредитні договори для врахування зобов'язань.",
+      kbTabStages: "2. Етапи оформлення кредиту",
+      kbContentStages: "Процес складається з трьох простих кроків: 1) Попередня онлайн-оцінка в системі DSS для розрахунку лімітів; 2) Надання підтверджуючих документів та верифікація кредитної історії у BIK; 3) Підписання кредитної угоди та виплата коштів на рахунок.",
+      kbTabKnf: "3. Правила KNF (DSTI 40% / 50%)",
+      kbContentKnf: "Згідно з рекомендаціями регулятора KNF, сукупні місячні виплати за всіма кредитами (DSTI) не повинні перевищувати 40% чистого доходу для позичальників із доходом нижче середнього, або 50% для осіб із вищим доходом. Це захищає клієнта від надмірного боргового навантаження.",
       supportTitle: "Часті запитання", supportDesc: "Якщо у вас є питання щодо процесу, ознайомтесь з відповідями нижче або зверніться до консультанта.",
       faq1q: "Які документи потрібні для подачі заявки? <span class='faq-arrow'>▾</span>",
       faq1a: "Зазвичай потрібні: паспорт або ID-картка, довідка про доходи (за останні 3–6 місяців), виписка з банківського рахунку, та документ, що підтверджує місце проживання.",
@@ -338,7 +486,23 @@
       faq4q: "Чи впливає ця перевірка на мій кредитний рейтинг? <span class='faq-arrow'>▾</span>",
       faq4a: "Ні. Ця попередня оцінка не надсилає запит до бюро кредитних історій і ніяк не впливає на ваш кредитний рейтинг.",
       faq5q: "Як зв'язатися з консультантом? <span class='faq-arrow'>▾</span>",
-      faq5a: "Ви можете зателефонувати на гарячу лінію банку, відвідати найближче відділення, або скористатися онлайн-чатом на офіційному сайті банку."
+      faq5a: "Ви можете зателефонувати на гарячу лінію банку, відвідати найближче відділення, або скористатися онлайн-чатом на офіційному сайті банку.",
+      tourBtnPrev: "Назад", tourBtnNext: "Далі", tourBtnFinish: "Завершити",
+      xaiHeaderTitle: "XAI-асистент позичальника",
+      xaiGreeting: "Вітаю! Я інтелектуальний помічник з оцінки ризику. Оберіть запитання нижче або надішліть заявку для персонального розбору факторів ML.",
+      xaiQ1: "📄 Які документи потрібні?",
+      xaiA1: "Вам знадобиться паспорт або карта побиту, довідка про доходи за 3–6 місяців або виписка з банку, та інформація про діючі кредити.",
+      xaiQ2: "📊 Як розраховується DSTI?",
+      xaiA2: "DSTI — це відношення суми всіх щомісячних кредитних зобов'язань (разом із новим кредитом) до вашого чистого щомісячного доходу.",
+      xaiQ3: "🔍 Де перевірити рейтинг FICO / BIK?",
+      xaiA3: "У Польщі перевірити свою кредитну історію та скоринговий бал можна безпосередньо на офіційному порталі BIK (Biuro Informacji Kredytowej).",
+      xaiQ4: "🧠 Як працює гібридна оцінка?",
+      xaiA4: "Система поєднує математичну модель машинного навчання для прогнозу ймовірності дефолту та жорсткі банківські регуляції (мінімальний дохід, DSTI, статус перебування).",
+      xaiRecTitle: "Персональний розбір вашої заявки:",
+      xaiFactorHelp: "Фактори ризику моделі ML:",
+      xaiTipLower: "💡 Ваша заявка в зоні низького ризику. Рекомендуємо подавати повний пакет документів для швидкого схвалення.",
+      xaiTipElevated: "💡 Рекомендація для покращення: спробуйте збільшити термін кредиту (наприклад, до 60 міс.) або зменшити запитану суму, щоб знизити щомісячне навантаження DSTI.",
+      xaiTipHigh: "💡 Рекомендація: суттєво зменшіть суму або залучіть співпозичальника. Також перевірте, чи не перевищує показник DSTI регуляторні межі 40–50%."
     },
     pl: {
       clientSubtitle: "Portal klienta",
@@ -348,6 +512,7 @@
       step1: "Wypełnij dane", step2: "Uzyskaj ocenę", step3: "Skontaktuj się z doradcą",
       valErrors: "Sprawdź wprowadzone dane",
       formTitle: "Twoje dane", formDesc: "Wprowadź informacje do wstępnej oceny zdolności kredytowej.",
+      btnTour: "🧭 Przewodnik po wniosku",
       lblLoanAmnt: "Wnioskowana kwota kredytu (PLN)", lblTerm: "Na jaki okres",
       lblApr: "Oprocentowanie, %", helpApr: "Roczna stopa oprocentowania (APR)",
       lblAnnualInc: "Twój roczny dochód (PLN)", helpAnnualInc: "Dochód brutto przed opodatkowaniem",
@@ -373,6 +538,13 @@
       msgElevated: "Twój wniosek wymaga dodatkowej weryfikacji przez specjalistę. To nie jest odmowa — mogą być potrzebne dodatkowe dokumenty lub wyjaśnienia.",
       msgHigh: "Niestety, przy obecnych parametrach ryzyko jest oceniane jako wysokie. Zalecamy kontakt z doradcą w celu omówienia alternatywnych opcji.",
       disclaimerTitle: "Uwaga:", disclaimerText: "To wstępna ocena systemu edukacyjnego. Ostateczną decyzję podejmuje bank po pełnej weryfikacji.",
+      kbTitle: "Baza wiedzy klienta", kbSubtitle: "Kluczowe informacje o wymaganiach, etapach weryfikacji i regulacjach bankowych.",
+      kbTabDocs: "1. Wymagane dokumenty",
+      kbContentDocs: "Do rozpatrzenia wniosku wymagane są zazwyczaj: dowód osobisty lub karta pobytu obejmująca okres kredytowania, zaświadczenie o dochodach od pracodawcy (za ostatnie 3–6 miesięcy) lub wyciągi bankowe potwierdzające wpływy wynagrodzenia, a także umowy aktualnych zobowiązań.",
+      kbTabStages: "2. Etapy wnioskowania o kredyt",
+      kbContentStages: "Proces przebiega w 3 krokach: 1) Wstępna ocena online w systemie DSS w celu kalkulacji zdolności; 2) Dostarczenie dokumentów i weryfikacja historii w BIK; 3) Podpisanie umowy kredytowej i wypłata środków na rachunek.",
+      kbTabKnf: "3. Zasady KNF (DSTI 40% / 50%)",
+      kbContentKnf: "Zgodnie z Rekomendacją KNF, łączne miesięczne zobowiązania kredytowe (DSTI) nie powinny przekraczać 40% dochodu netto dla klientów o zarobkach poniżej średniej, lub 50% dla zarabiających powyżej średniej, chroniąc przed nadmiernym zadłużeniem.",
       supportTitle: "Najczęstsze pytania", supportDesc: "Jeśli masz pytania dotyczące procesu, zapoznaj się z odpowiedziami poniżej lub skontaktuj się z doradcą.",
       faq1q: "Jakie dokumenty są potrzebne do złożenia wniosku? <span class='faq-arrow'>▾</span>",
       faq1a: "Zazwyczaj potrzebne są: paszport lub dowód osobisty, zaświadczenie o dochodach (za ostatnie 3–6 miesięcy), wyciąg z konta bankowego oraz dokument potwierdzający miejsce zamieszkania.",
@@ -383,7 +555,23 @@
       faq4q: "Czy ta weryfikacja wpływa na moją historię kredytową? <span class='faq-arrow'>▾</span>",
       faq4a: "Nie. Ta wstępna ocena nie wysyła zapytania do biura informacji kredytowej i nie wpływa na Twoją historię.",
       faq5q: "Jak skontaktować się z doradcą? <span class='faq-arrow'>▾</span>",
-      faq5a: "Możesz zadzwonić na infolinię banku, odwiedzić najbliższy oddział lub skorzystać z czatu online na stronie banku."
+      faq5a: "Możesz zadzwonić na infolinię banku, odwiedzić najbliższy oddział lub skorzystać z czatu online na stronie banku.",
+      tourBtnPrev: "Wstecz", tourBtnNext: "Dalej", tourBtnFinish: "Zakończ",
+      xaiHeaderTitle: "Asystent XAI wnioskodawcy",
+      xaiGreeting: "Dzień dobry! Jestem inteligentnym asystentem oceny ryzyka. Wybierz szybkie pytanie lub złóż wniosek, aby otrzymać spersonalizowaną analizę czynników ML.",
+      xaiQ1: "📄 Jakie dokumenty są potrzebne?",
+      xaiA1: "Wymagany jest dowód osobisty lub karta pobytu, zaświadczenie o dochodach za 3–6 miesięcy lub wyciąg z konta oraz informacje o obecnych kredytach.",
+      xaiQ2: "📊 Jak obliczany jest DSTI?",
+      xaiA2: "Wskaźnik DSTI to stosunek sumy wszystkich miesięcznych rat kredytowych (wraz z nową ratą) do Twojego miesięcznego dochodu netto.",
+      xaiQ3: "🔍 Gdzie sprawdzić scoring FICO / BIK?",
+      xaiA3: "W Polsce historię kredytową oraz ocenę punktową można sprawdzić bezpośrednio w portalu BIK (Biuro Informacji Kredytowej).",
+      xaiQ4: "🧠 Jak działa ocena hybrydowa?",
+      xaiA4: "System łączy model uczenia maszynowego szacujący ryzyko niewypłacalności oraz twarde zasady polityki bankowej (dochód minimalny, limit DSTI, status pobytu).",
+      xaiRecTitle: "Spersonalizowana analiza Twojego wniosku:",
+      xaiFactorHelp: "Główne czynniki ryzyka modelu ML:",
+      xaiTipLower: "💡 Twój wniosek znajduje się w strefie niskiego ryzyka. Zalecamy skompletowanie dokumentów w celu szybkiej decyzji.",
+      xaiTipElevated: "💡 Wskazówka poprawy: rozważ wydłużenie okresu spłaty (np. do 60 miesięcy) lub zmniejszenie wnioskowanej kwoty, aby obniżyć miesięczny wskaźnik DSTI.",
+      xaiTipHigh: "💡 Wskazówka: zmniejsz wnioskowaną kwotę lub dołącz współkredytobiorcę. Upewnij się także, że łączne raty nie przekraczają limitów KNF 40–50%."
     },
     en: {
       clientSubtitle: "Client Portal",
@@ -393,6 +581,7 @@
       step1: "Fill in details", step2: "Get assessment", step3: "Contact a consultant",
       valErrors: "Please check the input data",
       formTitle: "Your details", formDesc: "Enter information for a preliminary credit assessment.",
+      btnTour: "🧭 Application Guide Tour",
       lblLoanAmnt: "Desired loan amount (PLN)", lblTerm: "Loan term",
       lblApr: "Interest rate, %", helpApr: "Annual percentage rate (APR)",
       lblAnnualInc: "Your annual income (PLN)", helpAnnualInc: "Income before taxes",
@@ -418,6 +607,13 @@
       msgElevated: "Your application requires additional review by a specialist. This is not a rejection — additional documents or clarification may be needed.",
       msgHigh: "Unfortunately, with the current parameters the risk is assessed as high. We recommend contacting a consultant to discuss alternative options.",
       disclaimerTitle: "Please note:", disclaimerText: "This is a preliminary assessment by an educational system. The final decision is made by the bank after a full review.",
+      kbTitle: "Client Knowledge Base", kbSubtitle: "Key information on requirements, review stages, and regulatory banking standards.",
+      kbTabDocs: "1. Required Documents",
+      kbContentDocs: "Typical requirements include: national passport or residence permit covering the loan duration, employer income certificate (last 3–6 months) or bank statements with salary deposits, and documentation of existing active debts.",
+      kbTabStages: "2. Loan Application Stages",
+      kbContentStages: "The process involves 3 straightforward steps: 1) Preliminary online estimation in the DSS portal; 2) Document submission and credit history check via BIK; 3) Signing the credit agreement and receiving funds in your account.",
+      kbTabKnf: "3. KNF Guidelines (DSTI 40% / 50%)",
+      kbContentKnf: "Under KNF regulatory standards, overall monthly debt service obligations (DSTI) should not exceed 40% of net income for below-average earners, or 50% for higher income brackets, safeguarding borrowers against over-indebtedness.",
       supportTitle: "Frequently Asked Questions", supportDesc: "If you have questions about the process, check the answers below or contact a consultant.",
       faq1q: "What documents are needed to apply? <span class='faq-arrow'>▾</span>",
       faq1a: "Typically required: passport or ID card, income certificate (for the last 3–6 months), bank statement, and proof of address.",
@@ -428,9 +624,236 @@
       faq4q: "Does this check affect my credit score? <span class='faq-arrow'>▾</span>",
       faq4a: "No. This preliminary assessment does not send a request to credit bureaus and does not affect your credit score in any way.",
       faq5q: "How to contact a consultant? <span class='faq-arrow'>▾</span>",
-      faq5a: "You can call the bank's hotline, visit the nearest branch, or use the online chat on the bank's official website."
+      faq5a: "You can call the bank's hotline, visit the nearest branch, or use the online chat on the bank's official website.",
+      tourBtnPrev: "Back", tourBtnNext: "Next", tourBtnFinish: "Finish",
+      xaiHeaderTitle: "Borrower XAI Assistant",
+      xaiGreeting: "Hello! I am your AI credit decision assistant. Select a quick topic below or submit your application to receive a personalized ML factor breakdown.",
+      xaiQ1: "📄 What documents are needed?",
+      xaiA1: "You will need an ID card or residence card, proof of income for the last 3–6 months, and details of existing loan commitments.",
+      xaiQ2: "📊 How is DSTI calculated?",
+      xaiA2: "DSTI represents the total of all monthly loan payments (including the requested loan) relative to your net monthly income.",
+      xaiQ3: "🔍 Where to check FICO / BIK score?",
+      xaiA3: "In Poland, you can review your complete credit history and scoring points directly via the official BIK portal.",
+      xaiQ4: "🧠 How does hybrid scoring work?",
+      xaiA4: "The DSS couples a machine learning risk assessment with transparent regulatory criteria (disposable income, DSTI thresholds, residency verification).",
+      xaiRecTitle: "Personalized breakdown of your application:",
+      xaiFactorHelp: "Key ML risk contributors:",
+      xaiTipLower: "💡 Your application falls within the lower-risk tier. Prepare your supporting documents for quick formal processing.",
+      xaiTipElevated: "💡 Optimization tip: consider extending the loan term (e.g., to 60 months) or slightly reducing the amount to lower your monthly DSTI burden.",
+      xaiTipHigh: "💡 Optimization tip: lower the requested principal or consider a co-borrower to maintain debt service within standard 40–50% thresholds."
     }
   };
+
+  const tourStepsData = {
+    uk: [
+      { id: "field-loan_amnt", title: "Сума кредиту", desc: "Основна запитана сума в PLN. Більша сума підвищує щомісячний платіж та показник навантаження DSTI." },
+      { id: "field-term", title: "Строк кредиту", desc: "Виберіть 36 або 60 місяців. Довший строк зменшує щомісячний платіж, полегшуючи проходження порогів ризику." },
+      { id: "field-annual_inc", title: "Річний дохід", desc: "Ваш сукупний річний дохід до оподаткування (з довідки роботодавця або декларації PIT). Ключовий показник платоспроможності." },
+      { id: "field-dti", title: "Існуючі боргові виплати (DTI)", desc: "Відсоток вашого місячного доходу, який уже витрачається на діючі кредити та картки. Чим він нижчий, тим вищі шанси на схвалення." },
+      { id: "field-fico", title: "Кредитний рейтинг (FICO / BIK)", desc: "Скоринговий бал із кредитного бюро (300–850). Бали від 680 і вище свідчать про надійну кредитну історію." },
+      { id: "field-dependents", title: "Кількість утриманців", desc: "Особи на вашому утриманні. Впливають на розрахунок прожиткового мінімуму та вільних коштів (cash left)." }
+    ],
+    pl: [
+      { id: "field-loan_amnt", title: "Kwota kredytu", desc: "Wnioskowana kwota główna w PLN. Wyższa kwota zwiększa miesięczną ratę oraz wskaźnik obciążenia dochodu DSTI." },
+      { id: "field-term", title: "Okres spłaty", desc: "Wybierz 36 lub 60 miesięcy. Dłuższy okres zmniejsza ratę miesięczną, ułatwiając spełnienie wymogów zdolności kredytowej." },
+      { id: "field-annual_inc", title: "Dochód roczny", desc: "Twój łączny roczny dochód brutto (z zaświadczenia od pracodawcy lub PIT). Kluczowy wyznacznik stabilności finansowej." },
+      { id: "field-dti", title: "Aktualne obciążenie (DTI)", desc: "Procent miesięcznego dochodu przeznaczany na obecne kredyty i limity. Im niższy, tym większa dostępna kwota." },
+      { id: "field-fico", title: "Ocena punktowa (BIK / FICO)", desc: "Punktacja scoringowa z biura kredytowego (300–850). Wynik powyżej 680 świadczy o rzetelnej historii spłat." },
+      { id: "field-dependents", title: "Osoby na utrzymaniu", desc: "Liczba osób na Twoim utrzymaniu. Wpływa na kalkulację minimum socjalnego i dochodu rozporządzalnego." }
+    ],
+    en: [
+      { id: "field-loan_amnt", title: "Loan Amount", desc: "Requested principal amount in PLN. Larger amounts increase monthly payments and the resulting DSTI ratio." },
+      { id: "field-term", title: "Loan Term", desc: "Select 36 or 60 months. A longer repayment term reduces the monthly instalment, helping you meet policy thresholds." },
+      { id: "field-annual_inc", title: "Annual Income", desc: "Your total gross annual income before taxes (from tax forms or salary statements). Crucial for capacity evaluation." },
+      { id: "field-dti", title: "Existing Debt Burden (DTI)", desc: "Percentage of monthly income already committed to active debts. A lower ratio significantly improves assessment." },
+      { id: "field-fico", title: "Credit Score (FICO / BIK)", desc: "Credit bureau scoring points (300–850). Scores of 680 and higher demonstrate a strong borrowing history." },
+      { id: "field-dependents", title: "Dependents", desc: "Number of dependents in the household. Directly impacts the minimum living cost and disposable cash reserve." }
+    ]
+  };
+
+  let currentTourIndex = 0;
+  function updateTourCard() {
+    const lang = localStorage.getItem("dss_lang") || "uk";
+    const steps = tourStepsData[lang] || tourStepsData.uk;
+    const dict = translations[lang] || translations.uk;
+    const step = steps[currentTourIndex];
+    if (!step) return;
+
+    document.querySelectorAll(".tour-highlight").forEach((el) => el.classList.remove("tour-highlight"));
+
+    const targetEl = document.getElementById(step.id);
+    if (targetEl) {
+      targetEl.classList.add("tour-highlight");
+      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      const card = document.getElementById("tour-card");
+      document.getElementById("tour-step-indicator").textContent = `${currentTourIndex + 1} / ${steps.length}`;
+      document.getElementById("tour-title").textContent = step.title;
+      document.getElementById("tour-desc").textContent = step.desc;
+
+      const prevBtn = document.getElementById("tour-prev-btn");
+      const nextBtn = document.getElementById("tour-next-btn");
+      prevBtn.style.visibility = currentTourIndex === 0 ? "hidden" : "visible";
+      prevBtn.textContent = dict.tourBtnPrev;
+
+      if (currentTourIndex === steps.length - 1) {
+        nextBtn.textContent = dict.tourBtnFinish;
+      } else {
+        nextBtn.textContent = dict.tourBtnNext;
+      }
+
+      const rect = targetEl.getBoundingClientRect();
+      const cardHeight = 180;
+      let top = rect.bottom + 12;
+      let left = rect.left;
+
+      if (top + cardHeight > window.innerHeight) {
+        top = Math.max(16, rect.top - cardHeight - 12);
+      }
+      if (left + 340 > window.innerWidth) {
+        left = Math.max(16, window.innerWidth - 356);
+      }
+
+      card.style.top = `${top}px`;
+      card.style.left = `${left}px`;
+      card.classList.add("active");
+      document.getElementById("tour-overlay").classList.add("active");
+    }
+  }
+
+  function startTour() {
+    currentTourIndex = 0;
+    updateTourCard();
+  }
+
+  function closeTour() {
+    document.querySelectorAll(".tour-highlight").forEach((el) => el.classList.remove("tour-highlight"));
+    document.getElementById("tour-card").classList.remove("active");
+    document.getElementById("tour-overlay").classList.remove("active");
+  }
+
+  document.getElementById("start-tour-btn").addEventListener("click", startTour);
+  document.getElementById("tour-close-btn").addEventListener("click", closeTour);
+  document.getElementById("tour-overlay").addEventListener("click", closeTour);
+  document.getElementById("tour-prev-btn").addEventListener("click", () => {
+    if (currentTourIndex > 0) {
+      currentTourIndex--;
+      updateTourCard();
+    }
+  });
+  document.getElementById("tour-next-btn").addEventListener("click", () => {
+    const lang = localStorage.getItem("dss_lang") || "uk";
+    const steps = tourStepsData[lang] || tourStepsData.uk;
+    if (currentTourIndex < steps.length - 1) {
+      currentTourIndex++;
+      updateTourCard();
+    } else {
+      closeTour();
+    }
+  });
+
+  // Floating XAI Assistant
+  const xaiToggleBtn = document.getElementById("xai-toggle-btn");
+  const xaiCloseBtn = document.getElementById("xai-close-btn");
+  const xaiChatWindow = document.getElementById("xai-chat-window");
+  const xaiChatBody = document.getElementById("xai-chat-body");
+
+  function renderXaiChat() {
+    const lang = localStorage.getItem("dss_lang") || "uk";
+    const dict = translations[lang] || translations.uk;
+    const rawDataEl = document.getElementById("xai-data");
+    let serverData = { success: false };
+    try {
+      serverData = JSON.parse(rawDataEl.textContent);
+    } catch (e) {}
+
+    xaiChatBody.innerHTML = "";
+
+    const greeting = document.createElement("div");
+    greeting.className = "xai-msg bot";
+    greeting.textContent = dict.xaiGreeting;
+    xaiChatBody.appendChild(greeting);
+
+    if (serverData.success) {
+      const recMsg = document.createElement("div");
+      recMsg.className = "xai-msg bot";
+      let statusColor = "ok";
+      let tip = dict.xaiTipLower;
+      if (serverData.status === "ELEVATED_RISK" || serverData.status === "MANUAL_REVIEW") {
+        statusColor = "warn";
+        tip = dict.xaiTipElevated;
+      } else if (serverData.status === "HIGH_RISK" || serverData.status === "POLICY_STOP") {
+        statusColor = "bad";
+        tip = dict.xaiTipHigh;
+      }
+
+      let factorsHtml = "";
+      if (serverData.top_features && serverData.top_features.length > 0) {
+        factorsHtml = `<div style="margin-top:8px;font-size:.78rem"><strong>${dict.xaiFactorHelp}</strong></div>`;
+        serverData.top_features.forEach((f) => {
+          const isInc = f.direction.includes("increases") || f.contribution > 0;
+          const badgeClass = isInc ? "xai-factor-bad" : "xai-factor-ok";
+          factorsHtml += `<div>• ${f.feature}: <span class="xai-factor-badge ${badgeClass}">${f.direction}</span></div>`;
+        });
+      }
+
+      recMsg.innerHTML = `
+        <strong>${dict.xaiRecTitle}</strong>
+        <div style="margin:6px 0">${tip}</div>
+        <div style="font-size:.78rem;color:var(--muted)">P(Default): <strong>${serverData.p_default}%</strong> | DSTI: <strong>${serverData.dsti}%</strong></div>
+        ${factorsHtml}
+      `;
+      xaiChatBody.appendChild(recMsg);
+    }
+
+    const qContainer = document.createElement("div");
+    qContainer.className = "xai-quick-questions";
+
+    const questions = [
+      { q: dict.xaiQ1, a: dict.xaiA1 },
+      { q: dict.xaiQ2, a: dict.xaiA2 },
+      { q: dict.xaiQ3, a: dict.xaiA3 },
+      { q: dict.xaiQ4, a: dict.xaiA4 }
+    ];
+
+    questions.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "xai-quick-btn";
+      btn.textContent = item.q;
+      btn.addEventListener("click", () => {
+        const userMsg = document.createElement("div");
+        userMsg.className = "xai-msg user";
+        userMsg.textContent = item.q;
+        xaiChatBody.appendChild(userMsg);
+
+        const botReply = document.createElement("div");
+        botReply.className = "xai-msg bot";
+        botReply.textContent = item.a;
+        xaiChatBody.appendChild(botReply);
+
+        xaiChatBody.scrollTop = xaiChatBody.scrollHeight;
+      });
+      qContainer.appendChild(btn);
+    });
+
+    xaiChatBody.appendChild(qContainer);
+    xaiChatBody.scrollTop = xaiChatBody.scrollHeight;
+  }
+
+  xaiToggleBtn.addEventListener("click", () => {
+    const isOpen = xaiChatWindow.classList.contains("open");
+    if (!isOpen) {
+      renderXaiChat();
+      xaiChatWindow.classList.add("open");
+    } else {
+      xaiChatWindow.classList.remove("open");
+    }
+  });
+
+  xaiCloseBtn.addEventListener("click", () => {
+    xaiChatWindow.classList.remove("open");
+  });
 
   function applyLanguage(lang) {
     const dict = translations[lang] || translations.uk;
@@ -445,13 +868,22 @@
     });
     document.documentElement.lang = lang;
     localStorage.setItem("dss_lang", lang);
+    if (document.getElementById("tour-card").classList.contains("active")) {
+      updateTourCard();
+    }
+    if (xaiChatWindow.classList.contains("open")) {
+      renderXaiChat();
+    }
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => { applyLanguage(btn.getAttribute("data-lang")); });
   });
 
-  // FAQ accordion
+  // Accordion & FAQ handlers
+  document.querySelectorAll(".accordion-header").forEach((h) => {
+    h.addEventListener("click", () => { h.parentElement.classList.toggle("open"); });
+  });
   document.querySelectorAll(".faq-q").forEach((q) => {
     q.addEventListener("click", () => { q.parentElement.classList.toggle("open"); });
   });
@@ -475,8 +907,21 @@
   document.addEventListener("DOMContentLoaded", () => {
     const savedLang = localStorage.getItem("dss_lang") || "uk";
     applyLanguage(savedLang);
+
+    // If calculation result is present, open assistant automatically to explain
+    const rawDataEl = document.getElementById("xai-data");
+    if (rawDataEl) {
+      try {
+        const d = JSON.parse(rawDataEl.textContent);
+        if (d.success) {
+          setTimeout(() => {
+            renderXaiChat();
+            xaiChatWindow.classList.add("open");
+          }, 450);
+        }
+      } catch (e) {}
+    }
   });
 </script>
 </body>
 </html>
-

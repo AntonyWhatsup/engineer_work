@@ -12,6 +12,7 @@ from src.validation.schema import validate_application
 
 
 def _form_payload(form) -> dict:
+    """Extract expected fields from Flask form data."""
     return {
         "loan_amnt": form.get("loan_amnt"),
         "term": form.get("term"),
@@ -30,6 +31,7 @@ def _form_payload(form) -> dict:
 
 
 def _explanation_chart(explanation) -> list[dict]:
+    """Convert SHAP explanation into data for a bar‑chart UI component."""
     if not explanation.top_features:
         return []
     maximum = max(abs(float(item["contribution_to_default"])) for item in explanation.top_features) or 1.0
@@ -44,11 +46,15 @@ def _explanation_chart(explanation) -> list[dict]:
 
 
 def create_app(
-    artifact_path: str | Path | None = None,
+    artifact_path: str | Path | None,
     testing: bool = False,
     policy_path: str | Path | None = None,
     allow_not_ready: bool = False,
 ) -> Flask:
+    """Create and configure the Flask application.
+
+    Registers routes for ``/bank``, ``/client``, ``/health`` and a root redirect.
+    """
     app = Flask(__name__)
     model_path = Path(artifact_path or os.environ.get("MODEL_ARTIFACT_PATH", DEFAULT_MODEL_PATH))
     service = None
@@ -74,22 +80,24 @@ def create_app(
             }
         )
 
-    @app.route("/", methods=["GET", "POST"])
-    def index():
+    @app.get("/bank")
+    def bank_get():
         if service is None:
             return jsonify({"status": "not-ready", "error": readiness_error}), 503
-        if request.method == "GET":
-            return render_template("bank.html", success=False, data={})
+        return render_template("bank.html", success=False, data={})
 
+    @app.post("/bank")
+    def bank_post():
+        if service is None:
+            return jsonify({"status": "not-ready", "error": readiness_error}), 503
         raw_payload = _form_payload(request.form)
         application, errors = validate_application(raw_payload)
         if errors or application is None:
             return render_template("bank.html", success=False, data=raw_payload, errors=errors), 400
-
         result = service.predict(application)
         fx = float(service.policy_config.get("fx_pln_per_usd", 1.0))
         explanation = explain_default_prediction(service.artifact, application, fx_pln_per_usd=fx)
-        probability_default_percent = round(result.probability_default * 100, 1)
+        prob_pct = round(result.probability_default * 100, 1)
         return render_template(
             "bank.html",
             success=True,
@@ -97,8 +105,78 @@ def create_app(
             result=result,
             explanation=explanation,
             explanation_chart=_explanation_chart(explanation),
-            probability_default_percent=probability_default_percent,
-            probability_marker_percent=min(max(probability_default_percent, 0), 100),
+            probability_default_percent=prob_pct,
+            probability_marker_percent=min(max(prob_pct, 0), 100),
+            risk_bands=service.policy_config["risk_bands"],
+            threshold_percent=round(result.decision.threshold * 100, 1),
+            dsti_bar_percent=min(max(result.policy.indicators["dsti_after_new_loan"], 0), 100),
+            decision_probability_percent=(
+                None
+                if result.decision.probability_default is None
+                else round(result.decision.probability_default * 100, 1)
+            ),
+        )
+
+    @app.get("/client")
+    def client_get():
+        if service is None:
+            return jsonify({"status": "not-ready", "error": readiness_error}), 503
+        return render_template("client.html", success=False, data={})
+
+    @app.post("/client")
+    def client_post():
+        if service is None:
+            return jsonify({"status": "not-ready", "error": readiness_error}), 503
+        raw_payload = _form_payload(request.form)
+        application, errors = validate_application(raw_payload)
+        if errors or application is None:
+            return render_template("client.html", success=False, data=raw_payload, errors=errors), 400
+        result = service.predict(application)
+        fx = float(service.policy_config.get("fx_pln_per_usd", 1.0))
+        explanation = explain_default_prediction(service.artifact, application, fx_pln_per_usd=fx)
+        prob_pct = round(result.probability_default * 100, 1)
+        return render_template(
+            "client.html",
+            success=True,
+            data=application,
+            result=result,
+            explanation=explanation,
+            explanation_chart=_explanation_chart(explanation),
+            probability_default_percent=prob_pct,
+            probability_marker_percent=min(max(prob_pct, 0), 100),
+            risk_bands=service.policy_config["risk_bands"],
+            threshold_percent=round(result.decision.threshold * 100, 1),
+        )
+
+    @app.get("/")
+    def root_get():
+        """Root URL mirrors the bank analyst view (GET)."""
+        if service is None:
+            return jsonify({"status": "not-ready", "error": readiness_error}), 503
+        return render_template("bank.html", success=False, data={})
+
+    @app.post("/")
+    def root_post():
+        """Root URL mirrors the bank analyst view (POST)."""
+        if service is None:
+            return jsonify({"status": "not-ready", "error": readiness_error}), 503
+        raw_payload = _form_payload(request.form)
+        application, errors = validate_application(raw_payload)
+        if errors or application is None:
+            return render_template("bank.html", success=False, data=raw_payload, errors=errors), 400
+        result = service.predict(application)
+        fx = float(service.policy_config.get("fx_pln_per_usd", 1.0))
+        explanation = explain_default_prediction(service.artifact, application, fx_pln_per_usd=fx)
+        prob_pct = round(result.probability_default * 100, 1)
+        return render_template(
+            "bank.html",
+            success=True,
+            data=application,
+            result=result,
+            explanation=explanation,
+            explanation_chart=_explanation_chart(explanation),
+            probability_default_percent=prob_pct,
+            probability_marker_percent=min(max(prob_pct, 0), 100),
             risk_bands=service.policy_config["risk_bands"],
             threshold_percent=round(result.decision.threshold * 100, 1),
             dsti_bar_percent=min(max(result.policy.indicators["dsti_after_new_loan"], 0), 100),
@@ -112,9 +190,11 @@ def create_app(
     return app
 
 
-app = None
-
-
+# If the module is executed directly, run the app.
 if __name__ == "__main__":
     debug = os.environ.get("FLASK_DEBUG", "0") == "1"
-    create_app().run(debug=debug, port=int(os.environ.get("PORT", "5000")), use_reloader=False)
+    create_app().run(
+        debug=debug,
+        port=int(os.environ.get("PORT", "5000")),
+        use_reloader=False,
+    )

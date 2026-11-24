@@ -10,10 +10,9 @@ from src.config import load_policy_config
 from src.decision.hybrid import choose_threshold
 from src.training.artifact import ModelArtifact, make_metadata, save_artifact
 from src.training.data import prepare_lendingclub_frame, split_train_validation_test
-from src.training.metrics import evaluate_predictions, write_results
+from src.training.metrics import evaluate_predictions
+from src.training.pipeline import build_pipeline, production_models
 from src.training.report import generate_comparison_report
-from src.training.pipeline import build_pipeline, production_models, baseline_models
-
 
 
 def select_production_model(candidates_val_metrics: dict[str, dict]) -> tuple[str, str]:
@@ -160,7 +159,12 @@ def train_from_csv(data_path: Path, output_dir: Path, seed: int = 42) -> ModelAr
     artifact = ModelArtifact(pipeline=production_calibrator, metadata=metadata)
     output_dir.mkdir(parents=True, exist_ok=True)
     save_artifact(output_dir / "model.joblib", artifact)
-    write_results(output_dir, metrics, y_test, test_probability_default)
+    # After saving artifact and results, generate markdown comparison report
+    generate_comparison_report(metrics, output_dir)
+    # Save raw metrics JSON for test verification
+    import json
+
+    (output_dir / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     return artifact
 
 
