@@ -22,6 +22,7 @@ def test_flask_get_health_and_post(artifact_path, valid_payload):
     app = create_app(artifact_path, testing=True)
     client = app.test_client()
     assert client.get("/").status_code == 200
+    assert client.get("/client").status_code == 200
     health = client.get("/health")
     assert health.status_code == 200
     assert health.get_json()["target"] == "P(Default)"
